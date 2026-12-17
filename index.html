@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فهرس اللغات</title>
+<meta name="description" content="فهرس اللغات — معجم وترجمة ونطق بأكثر من 35 لغة. Design Wail Elzain">
+<meta name="theme-color" content="#0b1030">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="فهرس اللغات">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1030;--bg2:#121845;--card:rgba(255,255,255,.06);--card2:rgba(255,255,255,.1);
+  --line:rgba(255,255,255,.12);--txt:#eef1ff;--mut:#a7aed6;--gold:#ffcf5c;--gold2:#f2a93b;
+  --teal:#3ee6cf;--teal2:#20b2c9;--pink:#ff7ab6;--red:#ff6b7a;--green:#43e59a;
+  --r:20px;--sh:0 10px 30px rgba(0,0,0,.35);
+  --font:'Cairo','Noto Sans','Segoe UI',Tahoma,system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden;
+  background-image:radial-gradient(900px 500px at 110% -10%,rgba(62,230,207,.18),transparent 60%),
+  radial-gradient(700px 500px at -20% 20%,rgba(122,92,255,.25),transparent 60%),
+  radial-gradient(800px 600px at 50% 120%,rgba(255,207,92,.10),transparent 60%);background-attachment:fixed}
+button,input,select,textarea{font-family:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.hidden{display:none!important}
+a{color:var(--teal)}
+
+/* splash */
+#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:radial-gradient(circle at 50% 40%,#1b2170,#070a22 70%);transition:opacity .6s}
+#splash.out{opacity:0;pointer-events:none}
+.ring{width:150px;height:150px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:6}
+.ring .bgc{stroke:rgba(255,255,255,.08)}
+.ring .fg{stroke:url(#sg);stroke-linecap:round;stroke-dasharray:440;stroke-dashoffset:440;animation:fill 1.7s ease forwards}
+@keyframes fill{to{stroke-dashoffset:0}}
+.ring img{position:absolute;inset:22px;width:106px;height:106px;border-radius:26px;animation:pop .9s .3s both}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.sp-name{font-size:30px;font-weight:800;letter-spacing:.5px;animation:up .8s .6s both}
+.sp-design{font-family:'Poppins',sans-serif;font-size:13px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;animation:up .8s 1s both}
+@keyframes up{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+
+/* overlay */
+.overlay{position:fixed;inset:0;z-index:90;background:rgba(5,8,25,.82);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px}
+.sheet{width:100%;max-width:460px;background:linear-gradient(160deg,#1a2160,#0e1340);border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:var(--sh);max-height:90vh;overflow:auto}
+.sheet h2{margin:4px 0 4px;font-size:21px;text-align:center}
+.sheet .sub{color:var(--mut);text-align:center;font-size:13px;margin-bottom:14px}
+.uigrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.uibtn{padding:14px 10px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px;justify-content:center;transition:.2s}
+.uibtn.on,.uibtn:active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1b1f5e;border-color:transparent}
+.uibtn .fl{font-size:20px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(11,16,48,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:10px;max-width:760px;margin:auto}
+.logo{width:44px;height:44px;border-radius:14px;box-shadow:0 4px 14px rgba(62,230,207,.25)}
+.htxt{flex:1;min-width:0}
+.htxt h1{margin:0;font-size:20px;font-weight:800;line-height:1.2}
+.htxt p{margin:0;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{width:40px;height:40px;border-radius:13px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:18px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);flex:none}
+.dot.off{background:var(--red);box-shadow:0 0 10px var(--red)}
+.starchip{display:flex;align-items:center;gap:4px;padding:6px 10px;border-radius:999px;background:rgba(255,207,92,.12);border:1px solid rgba(255,207,92,.3);font-weight:800;color:var(--gold);font-size:14px}
+
+main{max-width:760px;margin:auto;padding:14px 14px calc(96px + env(safe-area-inset-bottom))}
+section{animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+.card h3{margin:0 0 10px;font-size:17px;display:flex;align-items:center;gap:8px}
+.mut{color:var(--mut);font-size:13px}
+
+/* language bar */
+.lbar{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.lbar label{flex:1;min-width:0}
+.lbar small{display:block;color:var(--mut);font-size:11px;margin:0 4px 3px}
+select{width:100%;padding:11px 12px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);font-size:15px;font-weight:600;appearance:none;-webkit-appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);
+  background-position:calc(12px) 55%,calc(17px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+[dir=ltr] select{background-position:calc(100% - 17px) 55%,calc(100% - 12px) 55%}
+.swap{width:46px;height:46px;border-radius:50%;margin-top:16px;flex:none;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#0b1030;font-size:20px;font-weight:900;box-shadow:0 6px 18px rgba(62,230,207,.35);transition:transform .35s}
+.swap.spin{transform:rotate(180deg)}
+.inwrap{position:relative}
+textarea,input[type=text]{width:100%;border-radius:16px;background:rgba(0,0,0,.25);border:1px solid var(--line);padding:14px 14px 40px;font-size:19px;line-height:1.6;resize:vertical;min-height:110px;outline:none;transition:border .2s}
+input[type=text]{min-height:0;padding:12px 14px;font-size:16px}
+textarea:focus,input[type=text]:focus{border-color:var(--teal)}
+.intools{position:absolute;bottom:8px;inset-inline:10px;display:flex;align-items:center;gap:6px}
+.intools .sp{flex:1}
+.tbtn{height:32px;min-width:32px;padding:0 10px;border-radius:10px;background:var(--card2);font-size:14px;display:inline-flex;align-items:center;gap:5px;justify-content:center}
+.tbtn.rec{background:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.cnt{font-size:11px;color:var(--mut)}
+.bigbtn{width:100%;margin-top:12px;padding:14px;border-radius:16px;font-size:17px;font-weight:800;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1b1f5e;box-shadow:0 8px 22px rgba(242,169,59,.35);transition:transform .15s}
+.bigbtn:active{transform:scale(.98)}
+.bigbtn.alt{background:linear-gradient(135deg,var(--teal),var(--teal2));box-shadow:0 8px 22px rgba(62,230,207,.3)}
+.bigbtn:disabled{opacity:.6}
+
+/* result */
+.res{position:relative;overflow:hidden;border:1px solid rgba(62,230,207,.35);background:linear-gradient(160deg,rgba(62,230,207,.12),rgba(122,92,255,.10))}
+.res .lang{font-size:12px;color:var(--teal);font-weight:700;margin-bottom:4px}
+.res .out{font-size:26px;font-weight:700;line-height:1.55;word-wrap:break-word;white-space:pre-wrap}
+.res .tl{margin-top:6px;font-family:'Poppins',var(--font);font-size:15px;color:var(--gold);direction:ltr;text-align:start;unicode-bidi:plaintext}
+.res .tlh{font-size:11px;color:var(--mut);margin-top:10px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.act{padding:9px 13px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.act.on{background:rgba(255,207,92,.18);border-color:rgba(255,207,92,.5);color:var(--gold)}
+.srcbox{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.2);font-size:13px;color:var(--mut)}
+.dict{margin-top:12px}
+.dict .pos{font-size:12px;color:var(--teal);font-weight:800;margin:8px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:5px 11px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:13px}
+.chip small{color:var(--mut)}
+.note{font-size:12px;color:var(--gold);margin-top:8px}
+.spinner{width:22px;height:22px;border:3px solid rgba(255,255,255,.2);border-top-color:var(--teal);border-radius:50%;animation:rot 0.8s linear infinite;display:inline-block;vertical-align:middle}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* word of the day */
+.wod .w{font-size:34px;font-weight:800;color:var(--gold);text-align:center}
+.wodl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.wodl button{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:9px 11px;border-radius:12px;background:rgba(0,0,0,.2);border:1px solid var(--line);font-size:15px;text-align:start}
+.wodl small{color:var(--mut);font-size:11px}
+
+/* list items */
+.li{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.li .tx{flex:1;min-width:0}
+.li .a{font-size:15px;font-weight:700;word-wrap:break-word}
+.li .b{font-size:14px;color:var(--mut);word-wrap:break-word}
+.li .meta{font-size:11px;color:var(--mut)}
+.sbtn{width:36px;height:36px;border-radius:11px;background:var(--card2);display:grid;place-items:center;font-size:16px;flex:none}
+
+/* all langs grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.lc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:4px;animation:fade .3s}
+.lc .h{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);font-weight:700}
+.lc .h .sp{flex:1}
+.lc .v{font-size:19px;font-weight:700;word-wrap:break-word}
+.lc .r{font-size:12px;color:var(--gold);direction:ltr;unicode-bidi:plaintext;text-align:start}
+.filter{margin-bottom:10px}
+
+/* phrases */
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px}
+.cat.on{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#0b1030;border-color:transparent}
+.ph{padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-bottom:9px;display:flex;gap:10px;align-items:center}
+.ph .tx{flex:1;min-width:0}
+.ph .a{font-size:16px;font-weight:700}
+.ph .b{font-size:17px;color:var(--teal);font-weight:700;margin-top:3px}
+.ph .r{font-size:12px;color:var(--gold);direction:ltr;unicode-bidi:plaintext;text-align:start}
+
+/* quiz */
+.seg{display:flex;gap:6px;background:rgba(0,0,0,.25);padding:5px;border-radius:14px}
+.seg button{flex:1;padding:10px 6px;border-radius:10px;font-weight:700;font-size:14px;color:var(--mut)}
+.seg button.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1b1f5e}
+.fld{margin-bottom:12px}
+.fld>small{display:block;color:var(--mut);font-size:12px;margin:0 4px 5px}
+.qtop{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut);margin-bottom:8px}
+.bar{height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:9px;transition:width .4s}
+.qprompt{color:var(--mut);font-size:14px;text-align:center}
+.qword{text-align:center;font-size:32px;font-weight:800;margin:12px 0 4px;word-wrap:break-word}
+.qlisten{display:flex;justify-content:center;margin:12px 0}
+.qlisten button{width:86px;height:86px;border-radius:50%;font-size:36px;background:linear-gradient(135deg,var(--teal),var(--teal2));box-shadow:0 10px 30px rgba(62,230,207,.4)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.opt{padding:14px 10px;border-radius:16px;background:var(--card2);border:2px solid var(--line);font-size:17px;font-weight:700;min-height:60px;word-wrap:break-word;transition:.2s}
+.opt.ok{background:rgba(67,229,154,.2);border-color:var(--green)}
+.opt.no{background:rgba(255,107,122,.2);border-color:var(--red);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fb{text-align:center;font-weight:800;margin-top:12px;min-height:24px}
+.fb.ok{color:var(--green)}.fb.no{color:var(--red)}
+.score{font-size:58px;font-weight:800;text-align:center;background:linear-gradient(135deg,var(--gold),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rlabel{text-align:center;font-size:19px;font-weight:800}
+.rstars{text-align:center;font-size:24px;margin:8px 0;letter-spacing:3px}
+canvas#cert{width:100%;border-radius:14px;margin-top:12px;display:block}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* tasks */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:24px;font-weight:800}
+.stat span{font-size:12px;color:var(--mut)}
+.rankc{background:linear-gradient(135deg,rgba(255,207,92,.18),rgba(122,92,255,.18));border-color:rgba(255,207,92,.35)}
+.rankc .rn{font-size:22px;font-weight:800;color:var(--gold)}
+.task{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:rgba(0,0,0,.18);margin-bottom:9px}
+.task .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:var(--card2);flex:none}
+.task .tx{flex:1;min-width:0}
+.task .tt{font-weight:700;font-size:15px}
+.task .pb{height:6px;border-radius:6px;background:rgba(255,255,255,.08);margin-top:6px;overflow:hidden}
+.task .pb i{display:block;height:100%;background:var(--teal)}
+.task .pt{font-size:11px;color:var(--mut);margin-top:3px}
+.claim{padding:8px 12px;border-radius:11px;font-weight:800;font-size:13px;background:var(--card2);color:var(--mut);flex:none}
+.claim.ready{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1b1f5e;animation:glow 1.4s infinite}
+.claim.done{background:rgba(67,229,154,.15);color:var(--green)}
+@keyframes glow{50%{box-shadow:0 0 18px rgba(255,207,92,.6)}}
+
+/* footer */
+.foot{text-align:center;margin-top:22px}
+.counter{display:inline-flex;gap:14px;align-items:center;padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;margin-bottom:14px}
+.counter b{color:var(--teal);font-size:16px}
+.contact{background:linear-gradient(135deg,rgba(255,207,92,.13),rgba(62,230,207,.1));border:1px solid rgba(255,207,92,.3);border-radius:18px;padding:14px;margin:0 auto 14px;max-width:440px}
+.contact .t{font-weight:800;font-size:15px}
+.contact a{display:inline-block;margin-top:8px;padding:9px 14px;border-radius:12px;background:rgba(0,0,0,.25);color:var(--gold);font-family:'Poppins',sans-serif;font-size:13px;text-decoration:none;direction:ltr;word-break:break-all}
+.thanks{font-size:15px;font-weight:700;color:var(--txt);margin:14px 0 6px}
+.design{font-family:'Poppins',sans-serif;font-size:13px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;direction:ltr}
+.install{display:flex;align-items:center;gap:12px;text-align:start}
+.install img{width:52px;height:52px;border-radius:15px}
+.install .tx{flex:1}
+.install .tx b{display:block;font-size:15px}
+.install .tx span{font-size:12px;color:var(--mut)}
+.smallbtn{padding:10px 16px;border-radius:13px;font-weight:800;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#0b1030;flex:none}
+
+/* nav */
+nav{position:fixed;bottom:0;left:0;right:0;z-index:30;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(9,13,40,.88);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+nav .in{display:flex;max-width:640px;margin:auto}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:14px;color:var(--mut);font-size:10.5px;font-weight:700;position:relative;min-width:0}
+nav button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+nav button i{font-style:normal;font-size:21px;transition:transform .2s}
+nav button.on{color:var(--txt);background:rgba(255,255,255,.07)}
+nav button.on i{transform:translateY(-2px) scale(1.12)}
+nav button .bd{position:absolute;top:4px;inset-inline-end:22%;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+
+#toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;z-index:80;background:#fff;color:#0b1030;font-weight:800;padding:10px 18px;border-radius:999px;box-shadow:var(--sh);transition:.3s;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+#toast.show{opacity:1;transform:translateX(-50%)}
+.starfly{position:fixed;z-index:85;font-size:30px;pointer-events:none;animation:fly 1.1s ease-out forwards}
+@keyframes fly{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1.3)}100%{opacity:0;transform:translateY(-160px) scale(.8)}}
+.empty{text-align:center;color:var(--mut);padding:24px 10px;font-size:14px}
+@media (max-width:380px){.res .out{font-size:22px}.qword{font-size:27px}.opt{font-size:15px}}
+</style>
+</head>
+<body>
+
+<!-- Splash -->
+<div id="splash">
+  <div class="ring">
+    <svg viewBox="0 0 150 150"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcf5c"/><stop offset="1" stop-color="#3ee6cf"/></linearGradient></defs>
+      <circle class="bgc" cx="75" cy="75" r="70"/><circle class="fg" cx="75" cy="75" r="70"/></svg>
+    <img src="icon-192.png" alt="">
+  </div>
+  <div class="sp-name">فهرس اللغات</div>
+  <div class="sp-design">Design Wail Elzain</div>
+</div>
+
+<!-- UI language picker -->
+<div id="langPick" class="overlay hidden">
+  <div class="sheet">
+    <div style="text-align:center;font-size:38px">🌍</div>
+    <h2 id="lpTitle">اختر لغة التطبيق</h2>
+    <div class="sub">Choose app language · ایپ کی زبان · অ্যাপের ভাষা</div>
+    <div class="uigrid" id="uiGrid"></div>
+    <button class="bigbtn" id="lpGo" data-t="start">ابدأ</button>
+  </div>
+</div>
+
+<header>
+  <div class="hrow">
+    <img class="logo" src="icon-192.png" alt="">
+    <div class="htxt"><h1>فهرس اللغات</h1><p data-t="tagline"></p></div>
+    <span class="dot" id="net"></span>
+    <span class="starchip" id="starChip">⭐ <b id="starNum">0</b></span>
+    <button class="iconbtn" id="setBtn" aria-label="settings">🌐</button>
+  </div>
+</header>
+
+<main>
+  <!-- TRANSLATE -->
+  <section id="s-tr">
+    <div class="card">
+      <div class="lbar">
+        <label><small data-t="from"></small><select id="src"></select></label>
+        <button class="swap" id="swap" aria-label="swap">⇄</button>
+        <label><small data-t="to"></small><select id="tgt"></select></label>
+      </div>
+      <div class="inwrap">
+        <textarea id="inp" dir="auto" data-tp="ph" maxlength="4000"></textarea>
+        <div class="intools">
+          <button class="tbtn" id="mic" title="">🎤</button>
+          <button class="tbtn" id="paste">📋</button>
+          <span class="sp"></span><span class="cnt" id="cnt">0</span>
+          <button class="tbtn" id="clr">✕</button>
+        </div>
+      </div>
+      <button class="bigbtn" id="goTr" data-t="translate"></button>
+    </div>
+    <div id="resBox"></div>
+    <div class="card wod" id="wodBox"></div>
+    <div class="card" id="histBox"></div>
+  </section>
+
+  <!-- ALL LANGUAGES -->
+  <section id="s-all" class="hidden">
+    <div class="card">
+      <h3>🌍 <span data-t="allTitle"></span></h3>
+      <p class="mut" data-t="allHint"></p>
+      <input type="text" id="allInp" dir="auto" data-tp="ph">
+      <button class="bigbtn alt" id="goAll" data-t="showAll"></button>
+    </div>
+    <div class="grid" id="allGrid"></div>
+  </section>
+
+  <!-- PHRASES -->
+  <section id="s-ph" class="hidden">
+    <div class="card">
+      <h3>💬 <span data-t="phTitle"></span></h3>
+      <div class="fld"><small data-t="inLang"></small><select id="phLang"></select></div>
+      <div class="cats" id="phCats"></div>
+    </div>
+    <div id="phList"></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="s-qz" class="hidden">
+    <div class="card" id="qzSetup">
+      <h3>🏆 <span data-t="qzTitle"></span></h3>
+      <p class="mut" data-t="qzDesc"></p>
+      <div class="fld"><small data-t="qzLang"></small><select id="qzLang"></select></div>
+      <div class="fld"><small data-t="level"></small>
+        <div class="seg" id="qzLvl"><button data-l="1" class="on" data-t="lv1"></button><button data-l="2" data-t="lv2"></button><button data-l="3" data-t="lv3"></button></div>
+      </div>
+      <div class="fld"><small data-t="yourName"></small><input type="text" id="qzName" dir="auto" maxlength="40"></div>
+      <button class="bigbtn" id="qzStart" data-t="startQz"></button>
+      <div id="qzMsg" class="note"></div>
+    </div>
+    <div class="card hidden" id="qzRun"></div>
+    <div class="card hidden" id="qzRes"></div>
+  </section>
+
+  <!-- TASKS -->
+  <section id="s-tk" class="hidden">
+    <div class="stats">
+      <div class="stat"><b id="stStars">0</b><span data-t="totalStars"></span></div>
+      <div class="stat"><b id="stStreak">0</b><span data-t="streak"></span></div>
+      <div class="stat"><b id="stBest">0%</b><span>🏆</span></div>
+    </div>
+    <div class="card rankc">
+      <div class="mut" data-t="rank"></div>
+      <div class="rn" id="rankName"></div>
+      <div class="bar" style="margin:10px 0 4px"><i id="rankBar" style="width:0"></i></div>
+      <div class="mut" id="rankNext"></div>
+    </div>
+    <div class="card">
+      <h3>🎯 <span data-t="tkTitle"></span></h3>
+      <div id="taskList"></div>
+    </div>
+  </section>
+
+  <!-- SAVED -->
+  <section id="s-sv" class="hidden">
+    <div class="card">
+      <h3>⭐ <span data-t="svTitle"></span></h3>
+      <div id="svList"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div class="foot">
+    <div class="card" id="instCard">
+      <div class="install">
+        <img src="icon-192.png" alt="">
+        <div class="tx"><b data-t="install"></b><span id="instHint"></span></div>
+        <button class="smallbtn" id="instBtn" data-t="installBtn"></button>
+      </div>
+    </div>
+    <div class="counter">
+      <span>👁️ <b id="cVisits">—</b> <span data-t="visits"></span></span>
+      <span>👥 <b id="cVisitors">—</b> <span data-t="visitors"></span></span>
+    </div>
+    <div class="contact">
+      <div class="t">✨ <span data-t="contactT"></span></div>
+      <div class="mut" data-t="contactS"></div>
+      <a href="mailto:WAIL_BUSINESS_LTD@proto.me">✉️ WAIL_BUSINESS_LTD@proto.me</a>
+    </div>
+    <div class="thanks" data-t="thanks"></div>
+    <div class="design">Design Wail Elzain</div>
+  </div>
+</main>
+
+<nav><div class="in">
+  <button data-s="tr" class="on"><i>🔤</i><span data-t="tabTr"></span></button>
+  <button data-s="all"><i>🌍</i><span data-t="tabAll"></span></button>
+  <button data-s="ph"><i>💬</i><span data-t="tabPh"></span></button>
+  <button data-s="qz"><i>🏆</i><span data-t="tabQz"></span></button>
+  <button data-s="tk"><i>🎯</i><span data-t="tabTk"></span><b class="bd hidden" id="tkBadge"></b></button>
+  <button data-s="sv"><i>⭐</i><span data-t="tabSv"></span></button>
+</div></nav>
+
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* ========= Interface languages ========= */
+const UIL=['ar','en','ur','fa','bn','hi','tr','fr'];
+const UIN={ar:['العربية','🇸🇦'],en:['English','🇬🇧'],ur:['اردو','🇵🇰'],fa:['فارسی','🇮🇷'],bn:['বাংলা','🇧🇩'],hi:['हिन्दी','🇮🇳'],tr:['Türkçe','🇹🇷'],fr:['Français','🇫🇷']};
+const RTL=['ar','ur','fa','ps'];
+/* order: ar, en, ur, fa, bn, hi, tr, fr */
+const T={
+tagline:["معجمك الشامل للترجمة والنطق بكل اللغات","Your complete dictionary for translation & pronunciation","ہر زبان میں ترجمہ اور تلفظ کے لیے آپ کی مکمل لغت","فرهنگ کامل شما برای ترجمه و تلفظ به همه زبان‌ها","সব ভাষায় অনুবাদ ও উচ্চারণের জন্য আপনার পূর্ণ অভিধান","हर भाषा में अनुवाद और उच्चारण के लिए आपका पूरा शब्दकोश","Her dilde çeviri ve telaffuz için eksiksiz sözlüğünüz","Votre dictionnaire complet de traduction et de prononciation"],
+chooseLang:["اختر لغة التطبيق","Choose app language","ایپ کی زبان منتخب کریں","زبان برنامه را انتخاب کنید","অ্যাপের ভাষা বেছে নিন","ऐप की भाषा चुनें","Uygulama dilini seçin","Choisissez la langue de l'application"],
+start:["ابدأ","Start","شروع کریں","شروع","শুরু করুন","शुरू करें","Başla","Commencer"],
+tabTr:["ترجمة","Translate","ترجمہ","ترجمه","অনুবাদ","अनुवाद","Çeviri","Traduire"],
+tabAll:["كل اللغات","All langs","تمام زبانیں","همه زبان‌ها","সব ভাষা","सभी भाषाएँ","Tüm diller","Langues"],
+tabPh:["عبارات","Phrases","جملے","عبارات","বাক্যাংশ","वाक्यांश","İfadeler","Phrases"],
+tabQz:["اختبار","Test","ٹیسٹ","آزمون","পরীক্ষা","परीक्षा","Sınav","Test"],
+tabTk:["مهمات","Tasks","ٹاسک","مأموریت","কাজ","कार्य","Görevler","Missions"],
+tabSv:["محفوظات","Saved","محفوظ","ذخیره‌ها","সংরক্ষিত","सहेजे","Kayıtlı","Favoris"],
+from:["من","From","ماخذ زبان","از","উৎস ভাষা","स्रोत भाषा","Kaynak","De"],
+to:["إلى","To","ہدف زبان","به","লক্ষ্য ভাষা","लक्ष्य भाषा","Hedef","Vers"],
+auto:["🔍 اكتشاف تلقائي","🔍 Detect language","🔍 خودکار شناخت","🔍 تشخیص خودکار","🔍 স্বয়ংক্রিয় শনাক্ত","🔍 स्वतः पहचान","🔍 Dili algıla","🔍 Détection auto"],
+ph:["اكتب كلمة أو جملة…","Type a word or sentence…","کوئی لفظ یا جملہ لکھیں…","یک کلمه یا جمله بنویسید…","একটি শব্দ বা বাক্য লিখুন…","कोई शब्द या वाक्य लिखें…","Bir kelime veya cümle yazın…","Tapez un mot ou une phrase…"],
+translate:["ترجم الآن","Translate","ترجمہ کریں","ترجمه کن","অনুবাদ করুন","अनुवाद करें","Çevir","Traduire"],
+listen:["استمع","Listen","سنیں","گوش بده","শুনুন","सुनें","Dinle","Écouter"],
+copy:["نسخ","Copy","کاپی","کپی","কপি","कॉपी","Kopyala","Copier"],
+save:["حفظ","Save","محفوظ کریں","ذخیره","সংরক্ষণ","सहेजें","Kaydet","Enregistrer"],
+share:["مشاركة","Share","شیئر","اشتراک","শেয়ার","शेयर","Paylaş","Partager"],
+copied:["تم النسخ ✓","Copied ✓","کاپی ہو گیا ✓","کپی شد ✓","কপি হয়েছে ✓","कॉपी हो गया ✓","Kopyalandı ✓","Copié ✓"],
+savedOk:["تم الحفظ ⭐","Saved ⭐","محفوظ ہو گیا ⭐","ذخیره شد ⭐","সংরক্ষিত ⭐","सहेजा गया ⭐","Kaydedildi ⭐","Enregistré ⭐"],
+removed:["تم الحذف","Removed","حذف ہو گیا","حذف شد","মুছে ফেলা হয়েছে","हटाया गया","Silindi","Supprimé"],
+pron:["النطق بالحروف اللاتينية","Pronunciation (Latin letters)","تلفظ (لاطینی حروف میں)","تلفظ (با حروف لاتین)","উচ্চারণ (লাতিন অক্ষরে)","उच्चारण (लैटिन अक्षरों में)","Telaffuz (Latin harfleriyle)","Prononciation (lettres latines)"],
+srcPron:["نطق النص الأصلي","Original text pronunciation","اصل متن کا تلفظ","تلفظ متن اصلی","মূল লেখার উচ্চারণ","मूल पाठ का उच्चारण","Kaynak metnin telaffuzu","Prononciation du texte source"],
+more:["معانٍ أخرى","Other meanings","دیگر معانی","معانی دیگر","অন্যান্য অর্থ","अन्य अर्थ","Diğer anlamlar","Autres sens"],
+detected:["اللغة المكتشفة","Detected language","شناخت شدہ زبان","زبان تشخیص‌داده‌شده","শনাক্তকৃত ভাষা","पहचानी गई भाषा","Algılanan dil","Langue détectée"],
+offline:["أنت غير متصل — النتيجة من القاموس المدمج","You're offline — result from the built-in dictionary","آپ آف لائن ہیں — نتیجہ اندرونی لغت سے","آفلاین هستید — نتیجه از فرهنگ داخلی","আপনি অফলাইনে — ফলাফল অন্তর্নির্মিত অভিধান থেকে","आप ऑफ़लाइन हैं — परिणाम अंतर्निहित शब्दकोश से","Çevrimdışısınız — sonuç yerleşik sözlükten","Hors ligne — résultat du dictionnaire intégré"],
+fail:["تعذّر الاتصال بخدمة الترجمة، تأكد من الإنترنت وحاول مجددًا","Couldn't reach the translation service. Check your internet and try again","ترجمہ سروس سے رابطہ نہیں ہو سکا، انٹرنیٹ چیک کر کے دوبارہ کوشش کریں","اتصال به سرویس ترجمه ممکن نشد، اینترنت را بررسی و دوباره تلاش کنید","অনুবাদ সেবার সাথে সংযোগ হয়নি, ইন্টারনেট দেখে আবার চেষ্টা করুন","अनुवाद सेवा से जुड़ नहीं सका, इंटरनेट जाँचें और फिर कोशिश करें","Çeviri hizmetine ulaşılamadı, internetinizi kontrol edip tekrar deneyin","Service de traduction injoignable, vérifiez Internet et réessayez"],
+empty:["اكتب نصًا أولًا","Type some text first","پہلے کچھ لکھیں","ابتدا متنی بنویسید","আগে কিছু লিখুন","पहले कुछ लिखें","Önce bir metin yazın","Tapez d'abord un texte"],
+allTitle:["الكلمة بجميع اللغات","The word in every language","لفظ تمام زبانوں میں","کلمه به همه زبان‌ها","শব্দটি সব ভাষায়","शब्द सभी भाषाओं में","Kelime tüm dillerde","Le mot dans toutes les langues"],
+allHint:["اكتب كلمة أو جملة لتظهر لك بكل اللغات مع النطق والصوت","Type a word or sentence to see it in every language with pronunciation and audio","کوئی لفظ یا جملہ لکھیں، یہ تمام زبانوں میں تلفظ اور آواز کے ساتھ نظر آئے گا","کلمه یا جمله‌ای بنویسید تا آن را به همه زبان‌ها با تلفظ و صدا ببینید","একটি শব্দ বা বাক্য লিখুন, সব ভাষায় উচ্চারণ ও শব্দসহ দেখুন","कोई शब्द या वाक्य लिखें और उसे सभी भाषाओं में उच्चारण व आवाज़ के साथ देखें","Bir kelime veya cümle yazın; tüm dillerde telaffuz ve sesle görün","Tapez un mot ou une phrase pour le voir dans toutes les langues avec prononciation et audio"],
+showAll:["اعرض بكل اللغات","Show in all languages","تمام زبانوں میں دکھائیں","نمایش به همه زبان‌ها","সব ভাষায় দেখান","सभी भाषाओं में दिखाएँ","Tüm dillerde göster","Afficher dans toutes les langues"],
+phTitle:["عبارات جاهزة","Ready phrases","تیار جملے","عبارات آماده","তৈরি বাক্যাংশ","तैयार वाक्यांश","Hazır ifadeler","Phrases utiles"],
+inLang:["باللغة","Language","زبان","زبان","ভাষা","भाषा","Dil","Langue"],
+c_greet:["تحيات","Greetings","سلام و دعا","احوالپرسی","শুভেচ্ছা","अभिवादन","Selamlaşma","Salutations"],
+c_daily:["يومي","Daily","روزمرہ","روزمره","দৈনন্দিন","रोज़मर्रा","Günlük","Quotidien"],
+c_travel:["سفر","Travel","سفر","سفر","ভ্রমণ","यात्रा","Seyahat","Voyage"],
+c_shop:["تسوّق","Shopping","خریداری","خرید","কেনাকাটা","खरीदारी","Alışveriş","Achats"],
+c_work:["عمل","Work","کام","کار","কাজ","काम","İş","Travail"],
+c_emerg:["طوارئ","Emergency","ہنگامی","اضطراری","জরুরি","आपातकाल","Acil","Urgence"],
+qzTitle:["اختبار الإتقان","Proficiency test","مہارت کا امتحان","آزمون مهارت","দক্ষতা পরীক্ষা","दक्षता परीक्षा","Yeterlilik sınavı","Test de maîtrise"],
+qzDesc:["اختر اللغة والمستوى واختبر إتقانك — 10 أسئلة","Choose a language and level and test yourself — 10 questions","زبان اور سطح منتخب کریں اور اپنی مہارت جانچیں — 10 سوالات","زبان و سطح را انتخاب کنید و مهارتتان را بسنجید — ۱۰ سؤال","ভাষা ও স্তর বেছে নিজেকে যাচাই করুন — ১০টি প্রশ্ন","भाषा और स्तर चुनें और अपनी दक्षता जाँचें — 10 प्रश्न","Dil ve seviye seçip kendinizi test edin — 10 soru","Choisissez une langue et un niveau — 10 questions"],
+qzLang:["لغة الاختبار","Test language","امتحان کی زبان","زبان آزمون","পরীক্ষার ভাষা","परीक्षा की भाषा","Sınav dili","Langue du test"],
+level:["المستوى","Level","سطح","سطح","স্তর","स्तर","Seviye","Niveau"],
+lv1:["مبتدئ","Beginner","ابتدائی","مبتدی","প্রাথমিক","शुरुआती","Başlangıç","Débutant"],
+lv2:["متوسط","Intermediate","درمیانہ","متوسط","মধ্যম","मध्यम","Orta","Intermédiaire"],
+lv3:["متقدم","Advanced","اعلیٰ","پیشرفته","উন্নত","उन्नत","İleri","Avancé"],
+yourName:["اسمك (للشهادة)","Your name (for the certificate)","آپ کا نام (سرٹیفکیٹ کے لیے)","نام شما (برای گواهی)","আপনার নাম (সনদের জন্য)","आपका नाम (प्रमाणपत्र के लिए)","Adınız (sertifika için)","Votre nom (pour le certificat)"],
+startQz:["ابدأ الاختبار","Start test","امتحان شروع کریں","شروع آزمون","পরীক্ষা শুরু","परीक्षा शुरू करें","Sınavı başlat","Commencer le test"],
+question:["سؤال","Question","سوال","سؤال","প্রশ্ন","प्रश्न","Soru","Question"],
+qMean:["ما معنى هذه الكلمة؟","What does this word mean?","اس لفظ کا مطلب کیا ہے؟","معنی این کلمه چیست؟","এই শব্দের অর্থ কী?","इस शब्द का अर्थ क्या है?","Bu kelimenin anlamı nedir?","Que signifie ce mot ?"],
+qSay:["اختر الترجمة الصحيحة","Choose the correct translation","درست ترجمہ منتخب کریں","ترجمه درست را انتخاب کنید","সঠিক অনুবাদ বেছে নিন","सही अनुवाद चुनें","Doğru çeviriyi seçin","Choisissez la bonne traduction"],
+qListen:["استمع واختر المعنى الصحيح","Listen and pick the right meaning","سنیں اور درست مطلب چنیں","گوش دهید و معنی درست را انتخاب کنید","শুনুন এবং সঠিক অর্থ বেছে নিন","सुनें और सही अर्थ चुनें","Dinleyin ve doğru anlamı seçin","Écoutez et choisissez le bon sens"],
+qPhrase:["ما معنى هذه العبارة؟","What does this phrase mean?","اس جملے کا مطلب کیا ہے؟","معنی این عبارت چیست؟","এই বাক্যের অর্থ কী?","इस वाक्य का अर्थ क्या है?","Bu ifadenin anlamı nedir?","Que signifie cette phrase ?"],
+right:["أحسنت! إجابة صحيحة","Well done! Correct","شاباش! درست جواب","آفرین! درست است","চমৎকার! সঠিক","शाबाश! सही उत्तर","Aferin! Doğru","Bravo ! Correct"],
+wrongA:["الإجابة الصحيحة:","Correct answer:","درست جواب:","پاسخ درست:","সঠিক উত্তর:","सही उत्तर:","Doğru cevap:","Bonne réponse :"],
+next:["التالي","Next","اگلا","بعدی","পরবর্তী","अगला","Sonraki","Suivant"],
+result:["نتيجتك","Your result","آپ کا نتیجہ","نتیجه شما","আপনার ফলাফল","आपका परिणाम","Sonucunuz","Votre résultat"],
+r1:["تحتاج إلى مزيد من التدريب","Needs more practice","مزید مشق کی ضرورت ہے","نیاز به تمرین بیشتر","আরও অনুশীলন দরকার","और अभ्यास की ज़रूरत है","Daha fazla pratik gerekli","Encore un peu d'entraînement"],
+r2:["مستوى أساسي","Basic level","بنیادی سطح","سطح پایه","মৌলিক স্তর","बुनियादी स्तर","Temel seviye","Niveau de base"],
+r3:["مستوى جيد","Good level","اچھی سطح","سطح خوب","ভালো স্তর","अच्छा स्तर","İyi seviye","Bon niveau"],
+r4:["مستوى متقدم","Advanced level","اعلیٰ سطح","سطح پیشرفته","উন্নত স্তর","उन्नत स्तर","İleri seviye","Niveau avancé"],
+r5:["متقن — ممتاز!","Mastered — excellent!","ماہر — بہترین!","مسلط — عالی!","দক্ষ — চমৎকার!","निपुण — उत्कृष्ट!","Ustalaştınız — mükemmel!","Maîtrisé — excellent !"],
+earned:["حصلت على","You earned","آپ نے حاصل کیے","به دست آوردید","আপনি পেয়েছেন","आपने पाए","Kazandınız","Vous avez gagné"],
+starsW:["نجمة","stars","ستارے","ستاره","তারা","सितारे","yıldız","étoiles"],
+correctN:["إجابات صحيحة","correct answers","درست جوابات","پاسخ درست","সঠিক উত্তর","सही उत्तर","doğru cevap","bonnes réponses"],
+retry:["أعد الاختبار","Retake","دوبارہ امتحان","آزمون دوباره","আবার পরীক্ষা","फिर से परीक्षा","Tekrar dene","Recommencer"],
+cert:["شهادة إتقان","Certificate of proficiency","مہارت کا سرٹیفکیٹ","گواهی مهارت","দক্ষতার সনদ","दक्षता प्रमाणपत्र","Yeterlilik sertifikası","Certificat de maîtrise"],
+certLine:["اجتاز اختبار الإتقان في اللغة","passed the proficiency test in","نے اس زبان میں مہارت کا امتحان پاس کیا","آزمون مهارت را گذراند در زبان","দক্ষতা পরীক্ষায় উত্তীর্ণ হয়েছেন","ने दक्षता परीक्षा उत्तीर्ण की","yeterlilik sınavını geçti","a réussi le test de maîtrise en"],
+saveCert:["حفظ الشهادة كصورة","Save certificate as image","سرٹیفکیٹ تصویر کے طور پر محفوظ کریں","ذخیره گواهی به صورت تصویر","সনদ ছবি হিসেবে সংরক্ষণ","प्रमाणपत्र छवि के रूप में सहेजें","Sertifikayı resim olarak kaydet","Enregistrer le certificat en image"],
+shareRes:["شارك النتيجة","Share result","نتیجہ شیئر کریں","اشتراک نتیجه","ফলাফল শেয়ার","परिणाम शेयर करें","Sonucu paylaş","Partager le résultat"],
+needNet:["هذه اللغة تحتاج اتصال إنترنت لتجهيز الأسئلة","This language needs internet to prepare the questions","اس زبان کے سوالات کے لیے انٹرنیٹ درکار ہے","این زبان برای آماده‌سازی سؤالات به اینترنت نیاز دارد","এই ভাষার প্রশ্ন তৈরিতে ইন্টারনেট লাগবে","इस भाषा के प्रश्नों के लिए इंटरनेट चाहिए","Bu dilin soruları için internet gerekli","Cette langue nécessite Internet pour préparer les questions"],
+loading:["جارٍ التحميل…","Loading…","لوڈ ہو رہا ہے…","در حال بارگذاری…","লোড হচ্ছে…","लोड हो रहा है…","Yükleniyor…","Chargement…"],
+tkTitle:["مهمات اليوم","Today's tasks","آج کے ٹاسک","مأموریت‌های امروز","আজকের কাজ","आज के कार्य","Bugünün görevleri","Missions du jour"],
+totalStars:["مجموع النجوم","Total stars","کل ستارے","مجموع ستاره‌ها","মোট তারা","कुल सितारे","Toplam yıldız","Total d'étoiles"],
+streak:["أيام متتالية","Day streak","مسلسل دن","روز پیاپی","টানা দিন","लगातार दिन","Gün serisi","Jours d'affilée"],
+rank:["رتبتك","Your rank","آپ کا رتبہ","رتبه شما","আপনার র‍্যাঙ্ক","आपकी रैंक","Rütbeniz","Votre rang"],
+ranks:["مبتدئ|متعلّم|مترجم|خبير|سفير اللغات","Newcomer|Learner|Translator|Expert|Language Ambassador","نووارد|طالب علم|مترجم|ماہر|زبانوں کا سفیر","تازه‌کار|زبان‌آموز|مترجم|خبره|سفیر زبان‌ها","নবাগত|শিক্ষার্থী|অনুবাদক|বিশেষজ্ঞ|ভাষাদূত","नवागंतुक|शिक्षार्थी|अनुवादक|विशेषज्ञ|भाषा राजदूत","Yeni başlayan|Öğrenci|Çevirmen|Uzman|Dil Elçisi","Novice|Apprenant|Traducteur|Expert|Ambassadeur des langues"],
+nextRank:["للرتبة التالية","to the next rank","اگلے رتبے کے لیے","تا رتبه بعدی","পরবর্তী র‍্যাঙ্কের জন্য","अगली रैंक के लिए","sonraki rütbeye","jusqu'au rang suivant"],
+t1:["ترجم 5 كلمات أو جمل","Translate 5 words or sentences","5 الفاظ یا جملوں کا ترجمہ کریں","۵ کلمه یا جمله ترجمه کنید","৫টি শব্দ বা বাক্য অনুবাদ করুন","5 शब्द या वाक्य अनुवाद करें","5 kelime veya cümle çevirin","Traduisez 5 mots ou phrases"],
+t2:["استمع إلى النطق 3 مرات","Listen to pronunciation 3 times","تلفظ 3 بار سنیں","۳ بار تلفظ را گوش دهید","৩ বার উচ্চারণ শুনুন","3 बार उच्चारण सुनें","Telaffuzu 3 kez dinleyin","Écoutez la prononciation 3 fois"],
+t3:["أكمل اختبار إتقان","Complete a proficiency test","ایک مہارت کا امتحان مکمل کریں","یک آزمون مهارت را کامل کنید","একটি দক্ষতা পরীক্ষা শেষ করুন","एक दक्षता परीक्षा पूरी करें","Bir yeterlilik sınavı tamamlayın","Terminez un test de maîtrise"],
+t4:["احفظ كلمتين في المحفوظات","Save 2 words","2 الفاظ محفوظ کریں","۲ کلمه ذخیره کنید","২টি শব্দ সংরক্ষণ করুন","2 शब्द सहेजें","2 kelime kaydedin","Enregistrez 2 mots"],
+t5:["احصل على 80% أو أكثر في اختبار","Score 80% or more in a test","کسی امتحان میں 80% یا زیادہ حاصل کریں","در یک آزمون ۸۰٪ یا بیشتر بگیرید","একটি পরীক্ষায় ৮০% বা বেশি পান","किसी परीक्षा में 80% या अधिक पाएँ","Bir sınavda %80 veya üzeri alın","Obtenez 80 % ou plus à un test"],
+t6:["اعرض كلمة بكل اللغات","View a word in all languages","کوئی لفظ تمام زبانوں میں دیکھیں","یک کلمه را به همه زبان‌ها ببینید","একটি শব্দ সব ভাষায় দেখুন","कोई शब्द सभी भाषाओं में देखें","Bir kelimeyi tüm dillerde görün","Voyez un mot dans toutes les langues"],
+claim:["استلم","Claim","حاصل کریں","دریافت","নিন","प्राप्त करें","Al","Réclamer"],
+done:["مكتملة ✓","Done ✓","مکمل ✓","انجام شد ✓","সম্পন্ন ✓","पूरा ✓","Tamam ✓","Fait ✓"],
+svTitle:["كلماتي المحفوظة","My saved words","میرے محفوظ الفاظ","کلمات ذخیره‌شده من","আমার সংরক্ষিত শব্দ","मेरे सहेजे गए शब्द","Kayıtlı kelimelerim","Mes mots enregistrés"],
+svEmpty:["لا توجد كلمات محفوظة بعد — اضغط ⭐ عند أي ترجمة","No saved words yet — tap ⭐ on any translation","ابھی کوئی محفوظ لفظ نہیں — کسی بھی ترجمے پر ⭐ دبائیں","هنوز کلمه‌ای ذخیره نشده — روی ⭐ هر ترجمه بزنید","এখনও কিছু সংরক্ষিত নেই — যেকোনো অনুবাদে ⭐ চাপুন","अभी कोई शब्द सहेजा नहीं — किसी भी अनुवाद पर ⭐ दबाएँ","Henüz kayıtlı kelime yok — bir çeviride ⭐ simgesine dokunun","Aucun mot enregistré — touchez ⭐ sur une traduction"],
+history:["آخر الترجمات","Recent translations","حالیہ ترجمے","ترجمه‌های اخیر","সাম্প্রতিক অনুবাদ","हाल के अनुवाद","Son çeviriler","Traductions récentes"],
+clear:["مسح","Clear","صاف کریں","پاک کردن","মুছুন","साफ़ करें","Temizle","Effacer"],
+visits:["زيارة","visits","وزٹس","بازدید","ভিজিট","विज़िट","ziyaret","visites"],
+visitors:["زائر","visitors","وزیٹرز","بازدیدکننده","দর্শক","आगंतुक","ziyaretçi","visiteurs"],
+install:["ثبّت التطبيق على جهازك","Install the app on your device","ایپ اپنے فون پر انسٹال کریں","برنامه را روی دستگاه نصب کنید","অ্যাপটি আপনার ডিভাইসে ইনস্টল করুন","ऐप अपने डिवाइस पर इंस्टॉल करें","Uygulamayı cihazınıza yükleyin","Installez l'application sur votre appareil"],
+installBtn:["تثبيت","Install","انسٹال","نصب","ইনস্টল","इंस्टॉल","Yükle","Installer"],
+iosHint:["على آيفون: اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية»","On iPhone: tap Share ⬆️ then “Add to Home Screen”","آئی فون پر: شیئر ⬆️ دبائیں پھر “Add to Home Screen”","در آیفون: دکمه اشتراک ⬆️ و سپس «Add to Home Screen»","আইফোনে: শেয়ার ⬆️ চাপুন, তারপর “Add to Home Screen”","iPhone पर: शेयर ⬆️ दबाएँ फिर “Add to Home Screen”","iPhone'da: Paylaş ⬆️ ardından “Ana Ekrana Ekle”","Sur iPhone : touchez Partager ⬆️ puis « Sur l'écran d'accueil »"],
+andHint:["من قائمة المتصفح ⋮ اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»","From the browser menu ⋮ choose “Install app” or “Add to Home screen”","براؤزر مینو ⋮ سے “Install app” یا “Add to Home screen” منتخب کریں","از منوی مرورگر ⋮ گزینه «Install app» یا «Add to Home screen» را بزنید","ব্রাউজার মেনু ⋮ থেকে “Install app” বা “Add to Home screen” বেছে নিন","ब्राउज़र मेनू ⋮ से “Install app” या “Add to Home screen” चुनें","Tarayıcı menüsünden ⋮ “Uygulamayı yükle” veya “Ana ekrana ekle”yi seçin","Dans le menu du navigateur ⋮ choisissez « Installer l'application »"],
+installed:["التطبيق مثبت على جهازك ✓","App installed ✓","ایپ انسٹال ہے ✓","برنامه نصب شده ✓","অ্যাপ ইনস্টল হয়েছে ✓","ऐप इंस्टॉल है ✓","Uygulama yüklü ✓","Application installée ✓"],
+contactT:["هل تريد تصميم تطبيق أو إعلان أو منيو؟","Want an app, ad or menu designed?","ایپ، اشتہار یا مینو ڈیزائن کروانا ہے؟","طراحی اپلیکیشن، تبلیغ یا منو می‌خواهید؟","অ্যাপ, বিজ্ঞাপন বা মেনু ডিজাইন চান?","ऐप, विज्ञापन या मेन्यू डिज़ाइन करवाना है?","Uygulama, reklam veya menü tasarımı mı istiyorsunuz?","Besoin d'une app, d'une pub ou d'un menu ?"],
+contactS:["راسلني عبر البريد الإلكتروني","Email me","مجھے ای میل کریں","به من ایمیل بزنید","আমাকে ইমেইল করুন","मुझे ईमेल करें","Bana e-posta gönderin","Écrivez-moi par e-mail"],
+thanks:["شكرًا أسعد حمودي — صاحب الفكرة 💡","Special thanks to Asaad Hamoudi — the idea owner 💡","شکریہ اسعد حمودی — اس آئیڈیا کے خالق 💡","سپاس از اسعد حمودی — صاحب ایده 💡","ধন্যবাদ আসাদ হামুদি — ধারণার উদ্ভাবক 💡","धन्यवाद असद हमूदी — इस विचार के जनक 💡","Teşekkürler Asaad Hamoudi — fikrin sahibi 💡","Merci à Asaad Hamoudi — l'auteur de l'idée 💡"],
+wod:["كلمة اليوم","Word of the day","آج کا لفظ","کلمه روز","আজকের শব্দ","आज का शब्द","Günün kelimesi","Mot du jour"],
+noMic:["المتصفح لا يدعم الإدخال الصوتي","Voice input isn't supported in this browser","یہ براؤزر آواز سے لکھنا سپورٹ نہیں کرتا","این مرورگر ورودی صوتی را پشتیبانی نمی‌کند","এই ব্রাউজারে ভয়েস ইনপুট নেই","यह ब्राउज़र आवाज़ इनपुट सपोर्ट नहीं करता","Bu tarayıcı sesli girişi desteklemiyor","Saisie vocale non prise en charge"],
+listening:["أستمع إليك… تكلّم الآن","Listening… speak now","سن رہا ہوں… بولیں","در حال شنیدن… صحبت کنید","শুনছি… এখন বলুন","सुन रहा हूँ… अब बोलें","Dinliyorum… konuşun","J'écoute… parlez"],
+};
+let UI='ar';
+function t(k){const a=T[k];if(!a)return k;const i=UIL.indexOf(UI);return (a[i]!=null?a[i]:a[1])}
+
+/* ========= Translation languages ========= */
+const LANGS=[
+['ar','العربية','🇸🇦'],['en','English','🇬🇧'],['ur','اردو','🇵🇰'],['fa','فارسی','🇮🇷'],['bn','বাংলা','🇧🇩'],['hi','हिन्दी','🇮🇳'],
+['ml','മലയാളം','🇮🇳'],['ta','தமிழ்','🇱🇰'],['te','తెలుగు','🇮🇳'],['pa','ਪੰਜਾਬੀ','🇮🇳'],['ne','नेपाली','🇳🇵'],['si','සිංහල','🇱🇰'],
+['tl','Filipino','🇵🇭'],['id','Bahasa Indonesia','🇮🇩'],['ms','Bahasa Melayu','🇲🇾'],['fr','Français','🇫🇷'],['es','Español','🇪🇸'],['de','Deutsch','🇩🇪'],
+['it','Italiano','🇮🇹'],['pt','Português','🇵🇹'],['ru','Русский','🇷🇺'],['tr','Türkçe','🇹🇷'],['zh-CN','中文','🇨🇳'],['ja','日本語','🇯🇵'],
+['ko','한국어','🇰🇷'],['ps','پښتو','🇦🇫'],['ku','Kurdî','🌞'],['uz',"O‘zbek",'🇺🇿'],['sw','Kiswahili','🇰🇪'],['am','አማርኛ','🇪🇹'],
+['so','Soomaali','🇸🇴'],['ha','Hausa','🇳🇬'],['th','ไทย','🇹🇭'],['vi','Tiếng Việt','🇻🇳'],['nl','Nederlands','🇳🇱'],['el','Ελληνικά','🇬🇷']
+];
+const LMAP={};LANGS.forEach(l=>LMAP[l[0]]={c:l[0],n:l[1],f:l[2]});
+const lname=c=>LMAP[c]?LMAP[c].f+' '+LMAP[c].n:c;
+const LOCALE={ar:'ar-SA',en:'en-US',ur:'ur-PK',fa:'fa-IR',bn:'bn-BD',hi:'hi-IN',ml:'ml-IN',ta:'ta-IN',te:'te-IN',pa:'pa-IN',ne:'ne-NP',si:'si-LK',tl:'fil-PH',id:'id-ID',ms:'ms-MY',fr:'fr-FR',es:'es-ES',de:'de-DE',it:'it-IT',pt:'pt-PT',ru:'ru-RU',tr:'tr-TR','zh-CN':'zh-CN',ja:'ja-JP',ko:'ko-KR',ps:'ps-AF',ku:'ku',uz:'uz-UZ',sw:'sw-KE',am:'am-ET',so:'so-SO',ha:'ha-NG',th:'th-TH',vi:'vi-VN',nl:'nl-NL',el:'el-GR'};
+
+/* ========= Built-in dictionary (offline + tests) ========= */
+/* columns: cat, ar, en, ur, fa, bn, hi, tr, fr, id */
+const BL=['en','ur','fa','bn','hi','tr','fr','id'];
+const VOCAB=[
+['food','ماء','water','پانی','آب','পানি','पानी','su','eau','air'],
+['food','خبز','bread','روٹی','نان','রুটি','रोटी','ekmek','pain','roti'],
+['food','طعام','food','کھانا','غذا','খাবার','खाना','yemek','nourriture','makanan'],
+['food','حليب','milk','دودھ','شیر','দুধ','दूध','süt','lait','susu'],
+['food','شاي','tea','چائے','چای','চা','चाय','çay','thé','teh'],
+['food','قهوة','coffee','کافی','قهوه','কফি','कॉफ़ी','kahve','café','kopi'],
+['food','أرز','rice','چاول','برنج','ভাত','चावल','pirinç','riz','nasi'],
+['food','لحم','meat','گوشت','گوشت','মাংস','मांस','et','viande','daging'],
+['food','سمك','fish','مچھلی','ماهی','মাছ','मछली','balık','poisson','ikan'],
+['food','تفاحة','apple','سیب','سیب','আপেল','सेब','elma','pomme','apel'],
+['food','ملح','salt','نمک','نمک','লবণ','नमक','tuz','sel','garam'],
+['food','سكر','sugar','چینی','شکر','চিনি','चीनी','şeker','sucre','gula'],
+['family','أب','father','والد','پدر','বাবা','पिता','baba','père','ayah'],
+['family','أم','mother','ماں','مادر','মা','माँ','anne','mère','ibu'],
+['family','أخ','brother','بھائی','برادر','ভাই','भाई','erkek kardeş','frère','saudara laki-laki'],
+['family','أخت','sister','بہن','خواهر','বোন','बहन','kız kardeş','sœur','saudara perempuan'],
+['family','ولد','boy','لڑکا','پسر','ছেলে','लड़का','oğlan','garçon','anak laki-laki'],
+['family','بنت','girl','لڑکی','دختر','মেয়ে','लड़की','kız','fille','anak perempuan'],
+['family','صديق','friend','دوست','دوست','বন্ধু','दोस्त','arkadaş','ami','teman'],
+['family','رجل','man','آدمی','مرد','পুরুষ','आदमी','adam','homme','pria'],
+['family','امرأة','woman','عورت','زن','মহিলা','औरत','kadın','femme','wanita'],
+['family','طفل','child','بچہ','کودک','শিশু','बच्चा','çocuk','enfant','anak'],
+['num','واحد','one','ایک','یک','এক','एक','bir','un','satu'],
+['num','اثنان','two','دو','دو','দুই','दो','iki','deux','dua'],
+['num','ثلاثة','three','تین','سه','তিন','तीन','üç','trois','tiga'],
+['num','أربعة','four','چار','چهار','চার','चार','dört','quatre','empat'],
+['num','خمسة','five','پانچ','پنج','পাঁচ','पाँच','beş','cinq','lima'],
+['num','ستة','six','چھ','شش','ছয়','छह','altı','six','enam'],
+['num','سبعة','seven','سات','هفت','সাত','सात','yedi','sept','tujuh'],
+['num','ثمانية','eight','آٹھ','هشت','আট','आठ','sekiz','huit','delapan'],
+['num','تسعة','nine','نو','نُه','নয়','नौ','dokuz','neuf','sembilan'],
+['num','عشرة','ten','دس','ده','দশ','दस','on','dix','sepuluh'],
+['color','أحمر','red','لال','قرمز','লাল','लाल','kırmızı','rouge','merah'],
+['color','أزرق','blue','نیلا','آبی','নীল','नीला','mavi','bleu','biru'],
+['color','أخضر','green','سبز','سبز','সবুজ','हरा','yeşil','vert','hijau'],
+['color','أصفر','yellow','پیلا','زرد','হলুদ','पीला','sarı','jaune','kuning'],
+['color','أبيض','white','سفید','سفید','সাদা','सफ़ेद','beyaz','blanc','putih'],
+['color','أسود','black','کالا','سیاه','কালো','काला','siyah','noir','hitam'],
+['time','يوم','day','دن','روز','দিন','दिन','gün','jour','hari'],
+['time','ليل','night','رات','شب','রাত','रात','gece','nuit','malam'],
+['time','صباح','morning','صبح','صبح','সকাল','सुबह','sabah','matin','pagi'],
+['time','اليوم','today','آج','امروز','আজ','आज','bugün',"aujourd'hui",'hari ini'],
+['time','غدًا','tomorrow','کل','فردا','আগামীকাল','कल','yarın','demain','besok'],
+['time','أسبوع','week','ہفتہ','هفته','সপ্তাহ','हफ़्ता','hafta','semaine','minggu'],
+['time','سنة','year','سال','سال','বছর','साल','yıl','année','tahun'],
+['time','ساعة','hour','گھنٹہ','ساعت','ঘণ্টা','घंटा','saat','heure','jam'],
+['place','بيت','house','گھر','خانه','বাড়ি','घर','ev','maison','rumah'],
+['place','مدرسة','school','اسکول','مدرسه','স্কুল','स्कूल','okul','école','sekolah'],
+['place','مسجد','mosque','مسجد','مسجد','মসজিদ','मस्जिद','cami','mosquée','masjid'],
+['place','مستشفى','hospital','ہسپتال','بیمارستان','হাসপাতাল','अस्पताल','hastane','hôpital','rumah sakit'],
+['place','سوق','market','بازار','بازار','বাজার','बाज़ार','pazar','marché','pasar'],
+['place','مطعم','restaurant','ریسٹورنٹ','رستوران','রেস্তোরাঁ','रेस्टोरेंट','restoran','restaurant','restoran'],
+['place','مطار','airport','ہوائی اڈا','فرودگاه','বিমানবন্দর','हवाई अड्डा','havalimanı','aéroport','bandara'],
+['place','شارع','street','سڑک','خیابان','রাস্তা','सड़क','sokak','rue','jalan'],
+['place','مدينة','city','شہر','شهر','শহর','शहर','şehir','ville','kota'],
+['place','بحر','sea','سمندر','دریا','সমুদ্র','समुद्र','deniz','mer','laut'],
+['adj','كبير','big','بڑا','بزرگ','বড়','बड़ा','büyük','grand','besar'],
+['adj','صغير','small','چھوٹا','کوچک','ছোট','छोटा','küçük','petit','kecil'],
+['adj','جميل','beautiful','خوبصورت','زیبا','সুন্দর','सुंदर','güzel','beau','cantik'],
+['adj','جديد','new','نیا','جدید','নতুন','नया','yeni','nouveau','baru'],
+['adj','قديم','old','پرانا','قدیمی','পুরানো','पुराना','eski','vieux','lama'],
+['adj','حار','hot','گرم','گرم','গরম','गरम','sıcak','chaud','panas'],
+['adj','بارد','cold','ٹھنڈا','سرد','ঠান্ডা','ठंडा','soğuk','froid','dingin'],
+['adj','سعيد','happy','خوش','خوشحال','খুশি','ख़ुश','mutlu','heureux','bahagia'],
+['adj','سريع','fast','تیز','سریع','দ্রুত','तेज़','hızlı','rapide','cepat'],
+['adj','جيد','good','اچھا','خوب','ভালো','अच्छा','iyi','bon','baik'],
+['verb','يشرب','to drink','پینا','نوشیدن','পান করা','पीना','içmek','boire','minum'],
+['verb','يذهب','to go','جانا','رفتن','যাওয়া','जाना','gitmek','aller','pergi'],
+['verb','يأتي','to come','آنا','آمدن','আসা','आना','gelmek','venir','datang'],
+['verb','يكتب','to write','لکھنا','نوشتن','লেখা','लिखना','yazmak','écrire','menulis'],
+['verb','يقرأ','to read','پڑھنا','خواندن','পড়া','पढ़ना','okumak','lire','membaca'],
+['verb','ينام','to sleep','سونا','خوابیدن','ঘুমানো','सोना','uyumak','dormir','tidur'],
+['verb','يعمل','to work','کام کرنا','کار کردن','কাজ করা','काम करना','çalışmak','travailler','bekerja'],
+['verb','يتكلم','to speak','بولنا','صحبت کردن','কথা বলা','बोलना','konuşmak','parler','berbicara'],
+['misc','شكرًا','thank you','شکریہ','متشکرم','ধন্যবাদ','धन्यवाद','teşekkürler','merci','terima kasih'],
+['misc','نعم','yes','ہاں','بله','হ্যাঁ','हाँ','evet','oui','ya'],
+['misc','مرحبًا','hello','ہیلو','سلام','হ্যালো','नमस्ते','merhaba','bonjour','halo'],
+['misc','وظيفة','job','نوکری','شغل','চাকরি','नौकरी','iş','emploi','pekerjaan'],
+['misc','مال','money','پیسہ','پول','টাকা','पैसा','para','argent','uang'],
+['misc','هاتف','phone','فون','تلفن','ফোন','फ़ोन','telefon','téléphone','telepon'],
+['misc','كتاب','book','کتاب','کتاب','বই','किताब','kitap','livre','buku'],
+['misc','قلم','pen','قلم','قلم','কলম','कलम','kalem','stylo','pena'],
+['misc','باب','door','دروازہ','در','দরজা','दरवाज़ा','kapı','porte','pintu'],
+['misc','سيارة','car','گاڑی','ماشین','গাড়ি','गाड़ी','araba','voiture','mobil'],
+['misc','طاولة','table','میز','میز','টেবিল','मेज़','masa','table','meja'],
+['misc','كرسي','chair','کرسی','صندلی','চেয়ার','कुर्सी','sandalye','chaise','kursi'],
+['misc','طبيب','doctor','ڈاکٹر','پزشک','ডাক্তার','डॉक्टर','doktor','médecin','dokter'],
+['misc','معلّم','teacher','استاد','معلم','শিক্ষক','शिक्षक','öğretmen','professeur','guru'],
+['body','عين','eye','آنکھ','چشم','চোখ','आँख','göz','œil','mata'],
+['body','يد','hand','ہاتھ','دست','হাত','हाथ','el','main','tangan'],
+['body','رأس','head','سر','سر','মাথা','सिर','baş','tête','kepala'],
+['nature','شمس','sun','سورج','خورشید','সূর্য','सूरज','güneş','soleil','matahari'],
+['nature','قمر','moon','چاند','ماه','চাঁদ','चाँद','ay','lune','bulan'],
+['nature','سماء','sky','آسمان','آسمان','আকাশ','आसमान','gökyüzü','ciel','langit'],
+['nature','مطر','rain','بارش','باران','বৃষ্টি','बारिश','yağmur','pluie','hujan'],
+['nature','شجرة','tree','درخت','درخت','গাছ','पेड़','ağaç','arbre','pohon'],
+['nature','وردة','flower','پھول','گل','ফুল','फूल','çiçek','fleur','bunga'],
+['nature','قطة','cat','بلی','گربه','বিড়াল','बिल्ली','kedi','chat','kucing'],
+['nature','كلب','dog','کتا','سگ','কুকুর','कुत्ता','köpek','chien','anjing']
+];
+const PHRASES=[
+['greet','السلام عليكم','Peace be upon you','السلام علیکم','سلام علیکم','আসসালামু আলাইকুম','अस्सलाम अलैकुम','Selamün aleyküm','Que la paix soit sur vous','Assalamualaikum'],
+['greet','صباح الخير','Good morning','صبح بخیر','صبح بخیر','সুপ্রভাত','सुप्रभात','Günaydın','Bonjour','Selamat pagi'],
+['greet','مساء الخير','Good evening','شام بخیر','عصر بخیر','শুভ সন্ধ্যা','शुभ संध्या','İyi akşamlar','Bonsoir','Selamat malam'],
+['greet','كيف حالك؟','How are you?','آپ کیسے ہیں؟','حال شما چطور است؟','আপনি কেমন আছেন?','आप कैसे हैं?','Nasılsınız?','Comment allez-vous ?','Apa kabar?'],
+['greet','أنا بخير، شكرًا','I am fine, thank you','میں ٹھیک ہوں، شکریہ','من خوبم، ممنون','আমি ভালো আছি, ধন্যবাদ','मैं ठीक हूँ, धन्यवाद','İyiyim, teşekkürler','Je vais bien, merci','Saya baik, terima kasih'],
+['greet','ما اسمك؟','What is your name?','آپ کا نام کیا ہے؟','اسم شما چیست؟','আপনার নাম কী?','आपका नाम क्या है?','Adınız ne?','Comment vous appelez-vous ?','Siapa nama Anda?'],
+['greet','تشرفت بمعرفتك','Nice to meet you','آپ سے مل کر خوشی ہوئی','از آشنایی با شما خوشوقتم','আপনার সাথে দেখা হয়ে ভালো লাগলো','आपसे मिलकर खुशी हुई','Tanıştığımıza memnun oldum','Enchanté de vous connaître','Senang bertemu dengan Anda'],
+['greet','مع السلامة','Goodbye','خدا حافظ','خداحافظ','বিদায়','अलविदा','Hoşça kalın','Au revoir','Selamat tinggal'],
+['daily','من فضلك','Please','براہ کرم','لطفاً','দয়া করে','कृपया','Lütfen',"S'il vous plaît",'Tolong'],
+['daily','أنا لا أفهم','I don\u2019t understand','میں نہیں سمجھا','من نمی‌فهمم','আমি বুঝতে পারছি না','मैं नहीं समझा','Anlamıyorum','Je ne comprends pas','Saya tidak mengerti'],
+['daily','هل تتكلم العربية؟','Do you speak Arabic?','کیا آپ عربی بولتے ہیں؟','آیا شما عربی صحبت می‌کنید؟','আপনি কি আরবি বলতে পারেন?','क्या आप अरबी बोलते हैं?','Arapça konuşuyor musunuz?','Parlez-vous arabe ?','Apakah Anda berbicara bahasa Arab?'],
+['daily','تكلّم ببطء من فضلك','Please speak slowly','براہ کرم آہستہ بولیں','لطفاً آهسته صحبت کنید','দয়া করে ধীরে বলুন','कृपया धीरे बोलिए','Lütfen yavaş konuşun',"Parlez lentement, s'il vous plaît",'Tolong bicara pelan-pelan'],
+['travel','أين الحمّام؟','Where is the bathroom?','باتھ روم کہاں ہے؟','دستشویی کجاست؟','বাথরুম কোথায়?','बाथरूम कहाँ है?','Tuvalet nerede?','Où sont les toilettes ?','Di mana kamar mandi?'],
+['travel','أين المطار؟','Where is the airport?','ہوائی اڈا کہاں ہے؟','فرودگاه کجاست؟','বিমানবন্দর কোথায়?','हवाई अड्डा कहाँ है?','Havalimanı nerede?',"Où est l'aéroport ?",'Di mana bandara?'],
+['travel','أريد الذهاب إلى الفندق','I want to go to the hotel','میں ہوٹل جانا چاہتا ہوں','می‌خواهم به هتل بروم','আমি হোটেলে যেতে চাই','मैं होटल जाना चाहता हूँ','Otele gitmek istiyorum',"Je veux aller à l'hôtel",'Saya ingin pergi ke hotel'],
+['shop','بكم هذا؟','How much is this?','یہ کتنے کا ہے؟','قیمت این چقدر است؟','এটার দাম কত?','यह कितने का है?','Bu ne kadar?','Combien ça coûte ?','Berapa harganya?'],
+['shop','هذا غالٍ جدًا','This is too expensive','یہ بہت مہنگا ہے','این خیلی گران است','এটা খুব দামি','यह बहुत महंगा है','Bu çok pahalı',"C'est trop cher",'Ini terlalu mahal'],
+['shop','أريد هذا','I want this','مجھے یہ چاہیے','این را می‌خواهم','আমি এটা চাই','मुझे यह चाहिए','Bunu istiyorum','Je veux ceci','Saya mau ini'],
+['work','متى يبدأ العمل؟','When does work start?','کام کب شروع ہوتا ہے؟','کار کی شروع می‌شود؟','কাজ কখন শুরু হয়?','काम कब शुरू होता है?','İş ne zaman başlıyor?','Quand commence le travail ?','Kapan pekerjaan dimulai?'],
+['work','أنا متأخر قليلًا','I am a little late','مجھے تھوڑی دیر ہو گئی ہے','من کمی دیر کرده‌ام','আমার একটু দেরি হয়েছে','मुझे थोड़ी देर हो गई है','Biraz geç kaldım','Je suis un peu en retard','Saya sedikit terlambat'],
+['work','الاجتماع غدًا','The meeting is tomorrow','میٹنگ کل ہے','جلسه فردا است','মিটিং আগামীকাল','मीटिंग कल है','Toplantı yarın','La réunion est demain','Rapatnya besok'],
+['emerg','ساعدني!','Help me!','میری مدد کرو!','کمکم کنید!','আমাকে সাহায্য করুন!','मेरी मदद करो!','Yardım edin!','Aidez-moi !','Tolong saya!'],
+['emerg','اتصل بالإسعاف','Call an ambulance','ایمبولینس بلاؤ','آمبولانس خبر کنید','অ্যাম্বুলেন্স ডাকুন','एम्बुलेंस बुलाओ','Ambulans çağırın','Appelez une ambulance','Panggil ambulans'],
+['emerg','أنا مريض','I am sick','میں بیمار ہوں','من مریض هستم','আমি অসুস্থ','मैं बीमार हूँ','Hastayım','Je suis malade','Saya sakit'],
+['emerg','أين أقرب صيدلية؟','Where is the nearest pharmacy?','قریب ترین فارمیسی کہاں ہے؟','نزدیک‌ترین داروخانه کجاست؟','সবচেয়ে কাছের ফার্মেসি কোথায়?','सबसे नज़दीकी फ़ार्मेसी कहाँ है?','En yakın eczane nerede?','Où est la pharmacie la plus proche ?','Di mana apotek terdekat?']
+];
+const PCATS=['greet','daily','travel','shop','work','emerg'];
+const colOf=lang=>lang==='ar'?1:(BL.indexOf(lang)>=0?BL.indexOf(lang)+2:-1);
+
+/* ========= helpers ========= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem('fl_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('fl_'+k,JSON.stringify(v))}catch(e){}}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const norm=s=>String(s||'').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[?!؟.,،:;"'“”«»()\u2019]/g,'').replace(/\s+/g,' ').trim();
+const fmt=n=>{try{return Number(n).toLocaleString(UI==='ar'||UI==='ur'?'en-US':(LOCALE[UI]||'en'))}catch(e){return n}};
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2000)}
+function fetchT(url,ms,opt){const c=new AbortController();const id=setTimeout(()=>c.abort(),ms||9000);return fetch(url,Object.assign({signal:c.signal},opt||{})).finally(()=>clearTimeout(id))}
+async function pool(items,n,fn){let i=0;const run=async()=>{while(i<items.length){const k=i++;try{await fn(items[k],k)}catch(e){}}};await Promise.all(Array.from({length:Math.min(n,items.length)},run))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ========= Translation engine ========= */
+let CACHE=LS.get('cache',{});
+function cachePut(k,v){CACHE[k]=v;const ks=Object.keys(CACHE);if(ks.length>400)ks.slice(0,ks.length-400).forEach(x=>delete CACHE[x]);LS.set('cache',CACHE)}
+function splitChunks(text,max){if(text.length<=max)return[text];const out=[];let cur='';(text.match(/[^.!?؟。\n]+[.!?؟。\n]*|[.!?؟。\n]+/g)||[text]).forEach(p=>{if((cur+p).length>max&&cur){out.push(cur);cur=''}while(p.length>max){out.push(p.slice(0,max));p=p.slice(max)}cur+=p});if(cur)out.push(cur);return out}
+async function gtx(text,sl,tl){
+  const url='https://translate.googleapis.com/translate_a/single?client=gtx&sl='+encodeURIComponent(sl)+'&tl='+encodeURIComponent(tl)+'&hl='+UI+'&dt=t&dt=rm&dt=bd&q='+encodeURIComponent(text);
+  const r=await fetchT(url,10000);if(!r.ok)throw new Error('gtx '+r.status);
+  const d=await r.json();let out='',tr='',str='';
+  (d[0]||[]).forEach(s=>{if(!s)return;if(typeof s[0]==='string')out+=s[0];else{if(s[2])tr+=s[2];if(s[3])str+=s[3]}});
+  const dict=[];(d[1]||[]).forEach(p=>{if(p&&p[0])dict.push({pos:p[0],w:(p[2]||[]).slice(0,6).map(e=>({w:e[0],r:(e[1]||[]).slice(0,3).join('، ')}))})});
+  if(!out)throw new Error('empty');
+  return{text:out,tr:tr,str:str,src:d[2]||sl,dict:dict,via:'g'}
+}
+function guessLang(s){
+  if(/[\u0980-\u09FF]/.test(s))return'bn';if(/[\u0900-\u097F]/.test(s))return'hi';
+  if(/[ٹڈڑںھےۓ]/.test(s))return'ur';if(/[پچژگکی]/.test(s)&&!/[ةى]/.test(s))return'fa';
+  if(/[\u0600-\u06FF]/.test(s))return'ar';if(/[\u0400-\u04FF]/.test(s))return'ru';
+  if(/[\u4e00-\u9fff]/.test(s))return'zh-CN';if(/[\u3040-\u30ff]/.test(s))return'ja';if(/[\uac00-\ud7af]/.test(s))return'ko';
+  return'en'}
+async function mymem(text,sl,tl){
+  if(sl==='auto')sl=guessLang(text);if(sl===tl)return{text:text,tr:'',str:'',src:sl,dict:[],via:'m'};
+  const r=await fetchT('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text.slice(0,480))+'&langpair='+sl+'|'+tl,10000);
+  const d=await r.json();const o=d&&d.responseData&&d.responseData.translatedText;
+  if(!o||/MYMEMORY WARNING|INVALID|QUERY LENGTH/i.test(o))throw new Error('mm');
+  return{text:o,tr:'',str:'',src:sl,dict:[],via:'m'}
+}
+function builtin(text,sl,tl){
+  const n=norm(text);if(!n)return null;const all=VOCAB.concat(PHRASES);
+  const cols=sl==='auto'?[1,2,3,4,5,6,7,8,9]:[colOf(sl)].filter(c=>c>0);
+  for(const row of all){for(const c of cols){if(norm(row[c])===n){
+    const tc=colOf(tl);if(tc<0)return null;const src=c===1?'ar':BL[c-2];
+    return{text:row[tc],tr:'',str:'',src:src,dict:[],via:'b'}}}}
+  return null}
+async function translate(text,sl,tl){
+  text=text.trim();const key=sl+'|'+tl+'|'+text;
+  if(CACHE[key])return CACHE[key];
+  if(!navigator.onLine){const b=builtin(text,sl,tl);if(b)return b;throw new Error('offline')}
+  let res=null;
+  try{const parts=splitChunks(text,1500);if(parts.length===1)res=await gtx(text,sl,tl);else{const rs=[];for(const p of parts)rs.push(await gtx(p,sl,tl));
+      res={text:rs.map(r=>r.text).join(''),tr:rs.map(r=>r.tr).join(' '),str:rs.map(r=>r.str).join(' '),src:rs[0].src,dict:[],via:'g'}}}
+  catch(e){try{res=await mymem(text,sl,tl)}catch(e2){res=builtin(text,sl,tl)}}
+  if(!res)throw new Error('fail');
+  if(res.via!=='b')cachePut(key,res);return res
+}
+
+/* ========= Speech ========= */
+const audio=new Audio();let voices=[];
+function loadVoices(){try{voices=speechSynthesis.getVoices()}catch(e){}}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function wsSpeak(text,lang){
+  if(!('speechSynthesis' in window))return false;
+  const u=new SpeechSynthesisUtterance(text);const loc=LOCALE[lang]||lang;u.lang=loc;
+  const base=lang.split('-')[0];const v=voices.find(v=>v.lang&&v.lang.replace('_','-').toLowerCase().startsWith(base));if(v)u.voice=v;
+  u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u);return true}
+function speak(text,lang,noCount){
+  if(!text)return;if(!noCount)bump('listens');
+  try{speechSynthesis.cancel()}catch(e){}
+  if(!navigator.onLine){wsSpeak(text,lang);return}
+  const parts=splitChunks(text,190);let i=0,failed=false;
+  const next=()=>{if(i>=parts.length)return;
+    audio.src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl='+encodeURIComponent(lang)+'&q='+encodeURIComponent(parts[i++]);
+    audio.play().catch(()=>{if(!failed){failed=true;wsSpeak(text,lang)}})};
+  audio.onended=next;audio.onerror=()=>{if(!failed){failed=true;wsSpeak(text,lang)}};next()}
+
+/* ========= Stars, tasks, streak ========= */
+const TASKS=[{id:'t1',k:'translations',n:5,s:3,ic:'🔤'},{id:'t2',k:'listens',n:3,s:2,ic:'🔊'},{id:'t3',k:'quizzes',n:1,s:4,ic:'🏆'},{id:'t4',k:'saves',n:2,s:2,ic:'⭐'},{id:'t5',k:'best',n:80,s:5,ic:'🎖️'},{id:'t6',k:'allviews',n:1,s:2,ic:'🌍'}];
+const RANKS=[0,30,100,250,500];
+function day(){let d=LS.get('day',null);if(!d||d.d!==today()){d={d:today(),translations:0,listens:0,quizzes:0,saves:0,best:0,allviews:0,claimed:[]};LS.set('day',d)}return d}
+function touchStreak(){const s=LS.get('streak',{last:'',n:0});const td=today();if(s.last===td)return;const y=new Date();y.setDate(y.getDate()-1);const yd=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();s.n=(s.last===yd)?s.n+1:1;s.last=td;LS.set('streak',s)}
+function bump(k,v){const d=day();if(k==='best')d.best=Math.max(d.best,v||0);else d[k]=(d[k]||0)+1;LS.set('day',d);refreshBadge()}
+function stars(){return LS.get('stars',0)}
+function addStars(n,el){LS.set('stars',stars()+n);$('#starNum').textContent=fmt(stars());toast('+'+n+' ⭐');
+  const r=(el||$('#starChip')).getBoundingClientRect();for(let i=0;i<Math.min(n,6);i++){const s=document.createElement('div');s.className='starfly';s.textContent='⭐';s.style.left=(r.left+r.width/2-15+(Math.random()*60-30))+'px';s.style.top=(r.top-10)+'px';s.style.animationDelay=(i*80)+'ms';document.body.appendChild(s);setTimeout(()=>s.remove(),1500)}}
+function refreshBadge(){const d=day();const ready=TASKS.some(x=>(d[x.k]||0)>=x.n&&d.claimed.indexOf(x.id)<0);$('#tkBadge').classList.toggle('hidden',!ready);if(cur==='tk')renderTasks()}
+function rankInfo(){const s=stars();let i=0;RANKS.forEach((v,k)=>{if(s>=v)i=k});const names=t('ranks').split('|');const nx=RANKS[i+1];return{name:names[i],i:i,next:nx,pct:nx?Math.round((s-RANKS[i])/(nx-RANKS[i])*100):100}}
+function renderTasks(){
+  const d=day();$('#stStars').textContent=fmt(stars());$('#stStreak').textContent=fmt(LS.get('streak',{n:0}).n);$('#stBest').textContent=fmt(LS.get('best',0))+'%';
+  const ri=rankInfo();$('#rankName').textContent=['🌱','📘','🗣️','🎓','👑'][ri.i]+' '+ri.name;$('#rankBar').style.width=ri.pct+'%';
+  $('#rankNext').textContent=ri.next?(fmt(ri.next-stars())+' ⭐ '+t('nextRank')):'👑';
+  $('#taskList').innerHTML=TASKS.map(x=>{const v=Math.min(d[x.k]||0,x.n);const pct=Math.round(v/x.n*100);const cl=d.claimed.indexOf(x.id)>=0;const rd=v>=x.n&&!cl;
+    return '<div class="task"><div class="ic">'+x.ic+'</div><div class="tx"><div class="tt">'+esc(t(x.id))+'</div><div class="pb"><i style="width:'+pct+'%"></i></div><div class="pt">'+(x.k==='best'?fmt(d.best)+'% / '+x.n+'%':fmt(v)+' / '+fmt(x.n))+' · +'+x.s+' ⭐</div></div>'+
+    '<button class="claim '+(cl?'done':rd?'ready':'')+'" data-claim="'+x.id+'"'+(rd?'':' disabled')+'>'+(cl?t('done'):t('claim'))+'</button></div>'}).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-claim]');if(!b)return;const d=day();const x=TASKS.find(q=>q.id===b.dataset.claim);if(!x||d.claimed.indexOf(x.id)>=0||(d[x.k]||0)<x.n)return;d.claimed.push(x.id);LS.set('day',d);addStars(x.s,b);sfx(true);refreshBadge();renderTasks()});
+
+/* ========= Sound fx ========= */
+let actx=null;function sfx(ok){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);o.type='sine';const n=actx.currentTime;
+  if(ok){o.frequency.setValueAtTime(660,n);o.frequency.setValueAtTime(990,n+.1)}else{o.frequency.setValueAtTime(220,n);o.frequency.setValueAtTime(160,n+.12)}
+  g.gain.setValueAtTime(.12,n);g.gain.exponentialRampToValueAtTime(.001,n+.3);o.start(n);o.stop(n+.32)}catch(e){}}
+
+/* ========= Selects ========= */
+function fillSel(sel,opts,val){sel.innerHTML=opts.map(o=>'<option value="'+o[0]+'">'+esc(o[1])+'</option>').join('');if(val&&opts.some(o=>o[0]===val))sel.value=val}
+function langOpts(exclude){return LANGS.filter(l=>l[0]!==exclude).map(l=>[l[0],l[2]+' '+l[1]])}
+
+/* ========= Translate tab ========= */
+let lastRes=null,debT=null,lastCounted='';
+function setupTr(){
+  const s=LS.get('pair',null);const src=s?s[0]:'auto';const tgt=s?s[1]:(UI==='ar'?'en':UI);
+  fillSel($('#src'),[['auto',t('auto')]].concat(langOpts()),src);fillSel($('#tgt'),langOpts(),tgt);
+}
+function savePair(){LS.set('pair',[$('#src').value,$('#tgt').value])}
+$('#src').onchange=()=>{savePair();doTr(true)};$('#tgt').onchange=()=>{savePair();doTr(true)};
+$('#swap').onclick=()=>{const b=$('#swap');b.classList.toggle('spin');let s=$('#src').value,g=$('#tgt').value;if(s==='auto')s=(lastRes&&lastRes.src&&LMAP[lastRes.src])?lastRes.src:'ar';
+  $('#src').value=g;$('#tgt').value=s;if(lastRes&&lastRes.text){$('#inp').value=lastRes.text;updCnt()}savePair();doTr(true)};
+const inp=$('#inp');function updCnt(){$('#cnt').textContent=inp.value.length}
+inp.addEventListener('input',()=>{updCnt();clearTimeout(debT);if(inp.value.trim().length&&inp.value.length<300)debT=setTimeout(()=>doTr(false),900)});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();doTr(true)}});
+$('#clr').onclick=()=>{inp.value='';updCnt();$('#resBox').innerHTML='';lastRes=null;$('#wodBox').classList.remove('hidden');inp.focus()};
+$('#paste').onclick=async()=>{try{const s=await navigator.clipboard.readText();if(s){inp.value=s;updCnt();doTr(true)}}catch(e){inp.focus()}};
+$('#goTr').onclick=()=>doTr(true);
+async function doTr(force){
+  clearTimeout(debT);const text=inp.value.trim();if(!text){if(force)toast(t('empty'));return}
+  const sl=$('#src').value;let tl=$('#tgt').value;
+  if(sl==='auto'&&guessLang(text)===tl){tl=tl==='ar'?(UI!=='ar'?UI:'en'):'ar';$('#tgt').value=tl;savePair()}
+  $('#resBox').innerHTML='<div class="card res" style="text-align:center"><span class="spinner"></span></div>';$('#wodBox').classList.add('hidden');
+  try{const r=await translate(text,sl,tl);if(inp.value.trim()!==text)return;lastRes=Object.assign({},r,{orig:text,sl:sl,tl:tl});renderRes();
+    const ck=text+'|'+tl;if(ck!==lastCounted){lastCounted=ck;bump('translations');addHist(text,r.text,r.src||sl,tl)}}
+  catch(e){$('#resBox').innerHTML='<div class="card"><div class="note">⚠️ '+esc(navigator.onLine?t('fail'):t('offline'))+'</div></div>'}
+}
+function isSaved(a,b,tl){return LS.get('saved',[]).some(x=>x.s===a&&x.t===b&&x.tl===tl)}
+function renderRes(){
+  const r=lastRes;if(!r)return;const saved=isSaved(r.orig,r.text,r.tl);
+  let h='<div class="card res"><div class="lang">'+esc(lname(r.tl))+'</div><div class="out" dir="auto">'+esc(r.text)+'</div>';
+  if(r.tr)h+='<div class="tlh">🔤 '+esc(t('pron'))+'</div><div class="tl">'+esc(r.tr)+'</div>';
+  h+='<div class="acts"><button class="act" id="aL">🔊 '+t('listen')+'</button><button class="act" id="aC">📋 '+t('copy')+'</button><button class="act '+(saved?'on':'')+'" id="aS">⭐ '+t('save')+'</button><button class="act" id="aSh">📤 '+t('share')+'</button><button class="act" id="aA">🌍 '+t('tabAll')+'</button></div>';
+  if(r.via==='b')h+='<div class="note">📴 '+esc(t('offline'))+'</div>';
+  h+='<div class="srcbox">'+(r.sl==='auto'&&r.src?'🔍 '+esc(t('detected'))+': <b>'+esc(lname(r.src))+'</b><br>':'')+
+     (r.str?esc(t('srcPron'))+': <span style="direction:ltr;unicode-bidi:plaintext;color:var(--gold)">'+esc(r.str)+'</span> ':'')+
+     '<button class="tbtn" id="aLs" style="margin-top:6px">🔊 '+esc(lname(r.src||'ar'))+'</button></div>';
+  if(r.dict&&r.dict.length){h+='<div class="dict"><div class="tlh">📚 '+t('more')+'</div>'+r.dict.slice(0,4).map(p=>'<div class="pos">'+esc(p.pos)+'</div><div class="chips">'+p.w.map(w=>'<span class="chip" dir="auto">'+esc(w.w)+(w.r?' <small>('+esc(w.r)+')</small>':'')+'</span>').join('')+'</div>').join('')+'</div>'}
+  h+='</div>';$('#resBox').innerHTML=h;
+  $('#aL').onclick=()=>speak(r.text,r.tl);$('#aLs').onclick=()=>speak(r.orig,r.src&&LMAP[r.src]?r.src:guessLang(r.orig));
+  $('#aC').onclick=()=>copyTxt(r.text);$('#aS').onclick=()=>{toggleSave(r.orig,r.text,r.src||r.sl,r.tl,r.tr);renderRes()};
+  $('#aSh').onclick=()=>shareTxt(r.orig+'\n'+r.text+(r.tr?'\n('+r.tr+')':'')+'\n— فهرس اللغات');
+  $('#aA').onclick=()=>{$('#allInp').value=r.orig;go('all');runAll()};
+}
+function copyTxt(s){(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast(t('copied'))).catch(()=>{const ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast(t('copied'))}catch(e){}ta.remove()})}
+function shareTxt(s){const url=location.href.split('#')[0];if(navigator.share)navigator.share({text:s,url:url}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(s+'\n'+url),'_blank')}
+function toggleSave(a,b,sl,tl,tr){let L=LS.get('saved',[]);const i=L.findIndex(x=>x.s===a&&x.t===b&&x.tl===tl);
+  if(i>=0){L.splice(i,1);toast(t('removed'))}else{L.unshift({s:a,t:b,sl:sl,tl:tl,tr:tr||'',at:Date.now()});toast(t('savedOk'));bump('saves')}LS.set('saved',L.slice(0,500));if(cur==='sv')renderSaved()}
+function addHist(a,b,sl,tl){let H=LS.get('hist',[]);H=H.filter(x=>!(x.s===a&&x.tl===tl));H.unshift({s:a,t:b,sl:sl,tl:tl});LS.set('hist',H.slice(0,15));renderHist()}
+function renderHist(){const H=LS.get('hist',[]);const box=$('#histBox');if(!H.length){box.classList.add('hidden');return}box.classList.remove('hidden');
+  box.innerHTML='<h3>🕘 '+t('history')+' <span style="flex:1"></span><button class="tbtn" id="hClr">'+t('clear')+'</button></h3>'+H.slice(0,8).map((x,i)=>'<div class="li"><div class="tx" data-h="'+i+'" style="cursor:pointer"><div class="a" dir="auto">'+esc(x.s)+'</div><div class="b" dir="auto">'+esc(x.t)+'</div><div class="meta">'+esc(lname(x.sl))+' ← '+esc(lname(x.tl))+'</div></div><button class="sbtn" data-hs="'+i+'">🔊</button></div>').join('');
+  $('#hClr').onclick=()=>{LS.set('hist',[]);renderHist()};
+  box.querySelectorAll('[data-h]').forEach(el=>el.onclick=()=>{const x=H[+el.dataset.h];inp.value=x.s;updCnt();if(LMAP[x.tl])$('#tgt').value=x.tl;doTr(true);window.scrollTo({top:0,behavior:'smooth'})});
+  box.querySelectorAll('[data-hs]').forEach(el=>el.onclick=()=>{const x=H[+el.dataset.hs];speak(x.t,x.tl)})}
+function renderWod(){const d=new Date();const idx=(d.getFullYear()*372+d.getMonth()*31+d.getDate())%VOCAB.length;const w=VOCAB[idx];
+  $('#wodBox').innerHTML='<h3>✨ '+t('wod')+'</h3><div class="w">'+esc(w[1])+'</div><div style="text-align:center;margin-top:4px"><button class="tbtn" id="wodL">🔊 العربية</button></div><div class="wodl">'+
+  BL.map((l,i)=>'<button data-wl="'+l+'" data-ww="'+esc(w[i+2])+'"><span dir="auto">'+esc(w[i+2])+'</span><small>'+LMAP[l].f+' '+esc(LMAP[l].n)+'</small></button>').join('')+'</div>';
+  $('#wodL').onclick=()=>speak(w[1],'ar');$('#wodBox').querySelectorAll('[data-wl]').forEach(b=>b.onclick=()=>speak(b.dataset.ww,b.dataset.wl))}
+
+/* mic */
+$('#mic').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast(t('noMic'));return}
+  const r=new SR();const sl=$('#src').value;r.lang=LOCALE[sl==='auto'?(UI==='en'?'en':UI):sl]||'ar-SA';r.interimResults=true;const b=$('#mic');b.classList.add('rec');toast(t('listening'));
+  r.onresult=e=>{let s='';for(const x of e.results)s+=x[0].transcript;inp.value=s;updCnt()};r.onend=()=>{b.classList.remove('rec');if(inp.value.trim())doTr(true)};r.onerror=()=>b.classList.remove('rec');try{r.start()}catch(e){b.classList.remove('rec')}};
+
+/* ========= All languages ========= */
+$('#goAll').onclick=runAll;$('#allInp').addEventListener('keydown',e=>{if(e.key==='Enter')runAll()});
+async function runAll(){
+  const text=$('#allInp').value.trim();if(!text){toast(t('empty'));return}
+  const g=$('#allGrid');
+  const targets=LANGS.map(l=>l[0]);
+  g.innerHTML=targets.map(c=>'<div class="lc" id="lc-'+c.replace(/[^a-z]/gi,'')+'"><div class="h"><span>'+LMAP[c].f+' '+esc(LMAP[c].n)+'</span><span class="sp"></span></div><div class="v"><span class="spinner"></span></div></div>').join('');
+  bump('allviews');
+  await pool(targets,6,async c=>{const el=document.getElementById('lc-'+c.replace(/[^a-z]/gi,''));
+    try{let r=await translate(text,'auto',c);
+      if(r.src&&r.src===c){r={text:text,tr:r.str||'',src:c}}
+      el.innerHTML='<div class="h"><span>'+LMAP[c].f+' '+esc(LMAP[c].n)+'</span><span class="sp"></span><button class="sbtn" data-a="1">🔊</button><button class="sbtn" data-a="2">📋</button></div><div class="v" dir="auto">'+esc(r.text)+'</div>'+(r.tr?'<div class="r">'+esc(r.tr)+'</div>':'');
+      el.querySelector('[data-a="1"]').onclick=()=>speak(r.text,c);el.querySelector('[data-a="2"]').onclick=()=>copyTxt(r.text)}
+    catch(e){el.querySelector('.v').innerHTML='<span class="mut">—</span>'}});
+}
+
+/* ========= Phrases ========= */
+let phCat='greet';
+function setupPh(){fillSel($('#phLang'),langOpts('ar'),LS.get('phLang',UI==='ar'?'en':UI));
+  $('#phCats').innerHTML=PCATS.map(c=>'<button class="cat '+(c===phCat?'on':'')+'" data-c="'+c+'">'+t('c_'+c)+'</button>').join('');
+  $('#phCats').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{phCat=b.dataset.c;setupPh()});renderPh()}
+$('#phLang').onchange=()=>{LS.set('phLang',$('#phLang').value);renderPh()};
+async function renderPh(){
+  const L=$('#phLang').value;const list=PHRASES.filter(p=>p[0]===phCat);const col=colOf(L);const box=$('#phList');
+  const draw=(vals,trs)=>{box.innerHTML=list.map((p,i)=>'<div class="ph"><div class="tx"><div class="a">'+esc(p[1])+'</div><div class="b" dir="auto">'+esc(vals[i]||'—')+'</div>'+(trs&&trs[i]?'<div class="r">'+esc(trs[i])+'</div>':'')+'</div><button class="sbtn" data-p="'+i+'">🔊</button><button class="sbtn" data-pa="'+i+'" style="font-size:12px">ع🔊</button></div>').join('');
+    box.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>speak(vals[+b.dataset.p],L));box.querySelectorAll('[data-pa]').forEach(b=>b.onclick=()=>speak(list[+b.dataset.pa][1],'ar'))};
+  if(col>0&&!navigator.onLine){draw(list.map(p=>p[col]));return}
+  if(col>0){draw(list.map(p=>p[col]));}else box.innerHTML='<div class="empty"><span class="spinner"></span> '+t('loading')+'</div>';
+  const vals=[],trs=[];await pool(list,4,async(p,i)=>{try{const r=await translate(p[1],'ar',L);vals[i]=r.text;trs[i]=r.tr}catch(e){vals[i]=col>0?p[col]:''}});
+  if($('#phLang').value===L)draw(vals,trs)}
+
+/* ========= Quiz ========= */
+let qz=null,qLvl=1;
+function setupQz(){fillSel($('#qzLang'),langOpts('ar'),LS.get('qzLang',UI==='ar'?'en':UI));$('#qzName').value=LS.get('name','');$('#qzName').placeholder='…'}
+$('#qzLvl').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;qLvl=+b.dataset.l;$('#qzLvl').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
+async function getPool(L){
+  const col=colOf(L);
+  if(col>0)return{w:VOCAB.map(v=>({ar:v[1],tg:v[col],c:v[0]})),p:PHRASES.map(v=>({ar:v[1],tg:v[col],c:v[0]}))};
+  const cached=LS.get('pool_'+L,null);if(cached)return cached;
+  if(!navigator.onLine)throw new Error('net');
+  const w=[],p=[];
+  await pool(VOCAB,6,async(v,i)=>{try{const r=await translate(v[1].replace(/[ًٌ]/g,''),'ar',L);w[i]={ar:v[1],tg:r.text,c:v[0]}}catch(e){}});
+  await pool(PHRASES,6,async(v,i)=>{try{const r=await translate(v[1],'ar',L);p[i]={ar:v[1],tg:r.text,c:v[0]}}catch(e){}});
+  const out={w:w.filter(Boolean),p:p.filter(Boolean)};
+  // drop items whose translation collides with another (avoid two correct answers)
+  ['w','p'].forEach(k=>{const seen={};out[k]=out[k].filter(x=>{const n=norm(x.tg);if(!n||seen[n])return false;seen[n]=1;return true})});
+  if(out.w.length<20)throw new Error('net');LS.set('pool_'+L,out);return out}
+function pickOpts(item,list,field,same){
+  const n0=norm(item[field]);let cand=list.filter(x=>norm(x[field])!==n0);
+  if(same){const s=cand.filter(x=>x.c===item.c);if(s.length>=3)cand=s}
+  const seen={};seen[n0]=1;const out=[];for(const x of shuffle(cand)){const n=norm(x[field]);if(seen[n])continue;seen[n]=1;out.push(x[field]);if(out.length===3)break}
+  return shuffle(out.concat([item[field]]))}
+function buildQs(P){
+  const plan={1:['mean','say','mean','say','mean','say','listen','mean','say','mean'],2:['mean','say','listen','phrase','mean','say','listen','phrase','say','mean'],3:['phrase','listen','say','phrase','listen','mean','phrase','say','listen','phrase']}[qLvl];
+  const words=shuffle(qLvl===1?P.w.slice(0,Math.max(40,Math.floor(P.w.length*.6))):P.w);const phr=shuffle(P.p);let wi=0,pi=0;
+  return plan.map(type=>{if(type==='phrase'&&phr.length>=4){const it=phr[pi++%phr.length];const rev=Math.random()<.5;return{type:rev?'phraseR':'phrase',item:it,opts:pickOpts(it,P.p,rev?'tg':'ar',false),ans:rev?it.tg:it.ar}}
+    const it=words[wi++%words.length];const tp=type==='phrase'?'mean':type;const fld=tp==='say'?'tg':'ar';
+    return{type:tp,item:it,opts:pickOpts(it,P.w,fld,qLvl>1),ans:it[fld]}})}
+$('#qzStart').onclick=async()=>{
+  const L=$('#qzLang').value;LS.set('qzLang',L);LS.set('name',$('#qzName').value.trim());$('#qzMsg').innerHTML='<span class="spinner"></span> '+t('loading');$('#qzStart').disabled=true;
+  try{const P=await getPool(L);qz={L:L,qs:buildQs(P),i:0,ok:0,lvl:qLvl};$('#qzMsg').innerHTML='';$('#qzSetup').classList.add('hidden');$('#qzRes').classList.add('hidden');$('#qzRun').classList.remove('hidden');renderQ()}
+  catch(e){$('#qzMsg').textContent='⚠️ '+t('needNet')}
+  $('#qzStart').disabled=false};
+function renderQ(){
+  const q=qz.qs[qz.i];const L=qz.L;const box=$('#qzRun');
+  const prompt={mean:t('qMean'),say:t('qSay'),listen:t('qListen'),phrase:t('qPhrase'),phraseR:t('qSay')}[q.type];
+  let mid='';
+  if(q.type==='listen')mid='<div class="qlisten"><button id="qPlay">🔊</button></div>';
+  else if(q.type==='say'||q.type==='phraseR')mid='<div class="qword">'+esc(q.item.ar)+'</div><div style="text-align:center"><button class="tbtn" id="qPlayA">🔊</button></div>';
+  else mid='<div class="qword" dir="auto">'+esc(q.item.tg)+'</div><div style="text-align:center"><button class="tbtn" id="qPlay">🔊</button></div>';
+  box.innerHTML='<div class="qtop"><span>'+t('question')+' '+fmt(qz.i+1)+' / '+fmt(qz.qs.length)+'</span><span>'+esc(lname(L))+' · ✅ '+fmt(qz.ok)+'</span></div><div class="bar"><i style="width:'+(qz.i/qz.qs.length*100)+'%"></i></div>'+
+    '<div class="qprompt">'+prompt+'</div>'+mid+'<div class="opts">'+q.opts.map((o,i)=>'<button class="opt" dir="auto" data-o="'+i+'">'+esc(o)+'</button>').join('')+'</div><div class="fb" id="qFb"></div><button class="bigbtn hidden" id="qNext">'+t('next')+'</button>';
+  const p=box.querySelector('#qPlay');if(p)p.onclick=()=>speak(q.item.tg,L,true);const pa=box.querySelector('#qPlayA');if(pa)pa.onclick=()=>speak(q.item.ar,'ar',true);
+  if(q.type==='listen')setTimeout(()=>speak(q.item.tg,L,true),350);
+  box.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>answer(b));
+  window.scrollTo({top:0,behavior:'smooth'})}
+function answer(b){
+  const q=qz.qs[qz.i];const box=$('#qzRun');if(box.dataset.lock==='1')return;box.dataset.lock='1';
+  const v=q.opts[+b.dataset.o];const ok=v===q.ans;
+  box.querySelectorAll('[data-o]').forEach(x=>{const xv=q.opts[+x.dataset.o];if(xv===q.ans)x.classList.add('ok');x.disabled=true});
+  if(!ok)b.classList.add('no');else qz.ok++;sfx(ok);
+  const fb=$('#qFb');fb.className='fb '+(ok?'ok':'no');fb.innerHTML=ok?'✅ '+t('right'):'❌ '+t('wrongA')+' <span dir="auto">'+esc(q.ans)+'</span>';
+  if(q.type!=='listen'&&q.type!=='say'&&q.type!=='phraseR')speak(q.item.tg,qz.L,true);
+  const n=$('#qNext');n.classList.remove('hidden');n.textContent=qz.i+1<qz.qs.length?t('next'):t('result');
+  n.onclick=()=>{box.dataset.lock='0';qz.i++;if(qz.i<qz.qs.length)renderQ();else finishQ()}}
+function finishQ(){
+  const p=Math.round(qz.ok/qz.qs.length*100);const lv=p<40?'r1':p<60?'r2':p<80?'r3':p<95?'r4':'r5';
+  const earned=qz.ok+(p>=80?5:0)+(qz.lvl===3&&p>=80?3:0);
+  bump('quizzes');bump('best',p);LS.set('best',Math.max(LS.get('best',0),p));
+  $('#qzRun').classList.add('hidden');const box=$('#qzRes');box.classList.remove('hidden');
+  const st='⭐'.repeat(Math.max(1,Math.round(p/20)))+'☆'.repeat(5-Math.max(1,Math.round(p/20)));
+  box.innerHTML='<h3>🏆 '+t('result')+'</h3><div class="score">'+fmt(p)+'%</div><div class="rlabel">'+t(lv)+'</div><div class="rstars">'+st+'</div>'+
+    '<p class="mut" style="text-align:center">'+fmt(qz.ok)+' / '+fmt(qz.qs.length)+' '+t('correctN')+' · '+t('earned')+' <b style="color:var(--gold)">'+fmt(earned)+'</b> '+t('starsW')+'</p>'+
+    (p>=60?'<canvas id="cert" width="1080" height="760"></canvas><button class="bigbtn alt" id="certDl">🖼️ '+t('saveCert')+'</button>':'')+
+    '<div class="row2"><button class="bigbtn" id="qRetry">🔁 '+t('retry')+'</button><button class="bigbtn alt" id="qShare">📤 '+t('shareRes')+'</button></div>';
+  addStars(earned);sfx(p>=60);
+  $('#qRetry').onclick=()=>{box.classList.add('hidden');$('#qzSetup').classList.remove('hidden')};
+  $('#qShare').onclick=()=>shareTxt('🏆 فهرس اللغات — '+lname(qz.L)+': '+p+'% ('+t(lv)+')');
+  if(p>=60){drawCert(p,lv);$('#certDl').onclick=()=>{const a=document.createElement('a');a.download='fihris-certificate.png';a.href=$('#cert').toDataURL('image/png');a.click()}}
+}
+function drawCert(p,lv){
+  const c=$('#cert'),x=c.getContext('2d'),W=c.width,H=c.height;const rtl=RTL.indexOf(UI)>=0;
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#1b2170');g.addColorStop(1,'#0b3a4a');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle='#ffcf5c';x.lineWidth=6;x.strokeRect(28,28,W-56,H-56);x.lineWidth=2;x.strokeStyle='rgba(255,207,92,.5)';x.strokeRect(44,44,W-88,H-88);
+  x.textAlign='center';x.direction=rtl?'rtl':'ltr';x.fillStyle='#ffcf5c';x.font='800 56px Cairo, sans-serif';x.fillText('🏆 '+t('cert'),W/2,150);
+  x.fillStyle='#fff';x.font='700 36px Cairo, sans-serif';x.fillText('فهرس اللغات',W/2,210);
+  const nm=LS.get('name','')||'⭐';x.font='800 64px Cairo, sans-serif';x.fillStyle='#3ee6cf';x.fillText(nm,W/2,320);
+  x.fillStyle='#eef1ff';x.font='600 34px Cairo, sans-serif';x.fillText(t('certLine'),W/2,385);
+  x.font='800 48px Cairo, sans-serif';x.fillStyle='#fff';x.fillText(lname(qz.L),W/2,455);
+  x.font='800 70px Poppins, Cairo, sans-serif';x.fillStyle='#ffcf5c';x.fillText(p+'%',W/2,555);
+  x.font='700 32px Cairo, sans-serif';x.fillStyle='#eef1ff';x.fillText(t(lv)+' · '+t('lv'+qz.lvl),W/2,605);
+  x.font='500 22px Poppins, sans-serif';x.fillStyle='#a7aed6';x.direction='ltr';x.fillText(new Date().toLocaleDateString(),W/2,660);
+  x.font='700 22px Poppins, sans-serif';x.fillStyle='#ffcf5c';x.fillText('DESIGN WAIL ELZAIN',W/2,700)}
+
+/* ========= Saved ========= */
+function renderSaved(){const L=LS.get('saved',[]);const box=$('#svList');
+  if(!L.length){box.innerHTML='<div class="empty">'+t('svEmpty')+'</div>';return}
+  box.innerHTML=L.map((x,i)=>'<div class="li"><div class="tx"><div class="a" dir="auto">'+esc(x.s)+'</div><div class="b" dir="auto" style="color:var(--teal);font-weight:700">'+esc(x.t)+'</div>'+(x.tr?'<div class="meta" style="color:var(--gold);direction:ltr;unicode-bidi:plaintext;text-align:start">'+esc(x.tr)+'</div>':'')+'<div class="meta">'+esc(lname(x.sl))+' ← '+esc(lname(x.tl))+'</div></div><button class="sbtn" data-sl="'+i+'">🔊</button><button class="sbtn" data-sd="'+i+'">🗑️</button></div>').join('');
+  box.querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>{const x=L[+b.dataset.sl];speak(x.t,x.tl)});
+  box.querySelectorAll('[data-sd]').forEach(b=>b.onclick=()=>{L.splice(+b.dataset.sd,1);LS.set('saved',L);toast(t('removed'));renderSaved()})}
+
+/* ========= Navigation ========= */
+let cur='tr';
+function go(s){cur=s;['tr','all','ph','qz','tk','sv'].forEach(k=>$('#s-'+k).classList.toggle('hidden',k!==s));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+  if(s==='tk')renderTasks();if(s==='sv')renderSaved();if(s==='ph')setupPh();window.scrollTo({top:0})}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.s));
+
+/* ========= Apply UI language ========= */
+function applyUI(){
+  document.documentElement.lang=UI;document.documentElement.dir=RTL.indexOf(UI)>=0?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
+  setupTr();setupQz();renderWod();renderHist();if(lastRes)renderRes();if(cur==='ph')setupPh();if(cur==='tk')renderTasks();if(cur==='sv')renderSaved();
+  $('#starNum').textContent=fmt(stars());setInstallHint();showCounts();refreshBadge()}
+
+/* UI picker */
+function openPicker(first){let sel=UI||'ar';const g=$('#uiGrid');
+  g.innerHTML=UIL.map(l=>'<button class="uibtn '+(l===sel?'on':'')+'" data-u="'+l+'"><span class="fl">'+UIN[l][1]+'</span>'+UIN[l][0]+'</button>').join('');
+  const upd=()=>{const i=UIL.indexOf(sel);$('#lpTitle').textContent=T.chooseLang[i];$('#lpGo').textContent=T.start[i];$('#langPick').dir=RTL.indexOf(sel)>=0?'rtl':'ltr'};upd();
+  g.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{sel=b.dataset.u;g.querySelectorAll('.uibtn').forEach(x=>x.classList.toggle('on',x===b));upd()});
+  $('#lpGo').onclick=()=>{UI=sel;LS.set('ui',UI);$('#langPick').classList.add('hidden');applyUI()};
+  $('#langPick').classList.remove('hidden')}
+$('#setBtn').onclick=()=>openPicker(false);
+
+/* ========= Network indicator ========= */
+function netUI(){$('#net').classList.toggle('off',!navigator.onLine)}
+addEventListener('online',()=>{netUI();loadCounts()});addEventListener('offline',netUI);
+
+/* ========= Real visitor counter ========= */
+const NS='fihris-allughat-wailelzain';
+const PROVIDERS=[
+ {hit:k=>'https://abacus.jasoncameron.dev/hit/'+NS+'/'+k,get:k=>'https://abacus.jasoncameron.dev/get/'+NS+'/'+k,val:d=>d.value},
+ {hit:k=>'https://api.counterapi.dev/v1/'+NS+'/'+k+'/up',get:k=>'https://api.counterapi.dev/v1/'+NS+'/'+k+'/',val:d=>d.count}
+];
+let counts=LS.get('counts',{v:null,u:null});
+function showCounts(){$('#cVisits').textContent=counts.v!=null?fmt(counts.v):'—';$('#cVisitors').textContent=counts.u!=null?fmt(counts.u):'—'}
+async function countOne(key,doHit){
+  for(const p of PROVIDERS){try{const r=await fetchT(doHit?p.hit(key):p.get(key),8000);if(!r.ok&&!(r.status===404&&!doHit))continue;
+      if(r.status===404)return 0;const d=await r.json();const v=p.val(d);if(typeof v==='number')return v}catch(e){}}
+  return null}
+async function loadCounts(){
+  if(!navigator.onLine)return;
+  let newSess=false,newUser=false;try{newSess=!sessionStorage.getItem('fl_sess');sessionStorage.setItem('fl_sess','1')}catch(e){}
+  newUser=!LS.get('uniq',false);
+  const [v,u]=await Promise.all([countOne('visits',newSess),countOne('visitors',newUser)]);
+  if(newUser&&u!=null)LS.set('uniq',true);
+  if(v!=null)counts.v=v;if(u!=null)counts.u=u;LS.set('counts',counts);showCounts()}
+
+/* ========= Install (PWA) ========= */
+let deferred=null;const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;setInstallHint()});
+addEventListener('appinstalled',()=>{deferred=null;setInstallHint()});
+function setInstallHint(){const h=$('#instHint'),b=$('#instBtn');
+  if(standalone()){h.textContent=t('installed');b.classList.add('hidden');return}
+  b.classList.remove('hidden');h.textContent=isIOS?t('iosHint'):(deferred?'📲':t('andHint'))}
+$('#instBtn').onclick=async()=>{if(deferred){deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;setInstallHint()}else toast(isIOS?t('iosHint'):t('andHint'))};
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+/* ========= Boot ========= */
+(function boot(){
+  UI=LS.get('ui',null);touchStreak();netUI();
+  if(UI){applyUI()}else{UI=(navigator.language||'ar').slice(0,2);if(UIL.indexOf(UI)<0)UI='ar';applyUI()}
+  loadCounts();
+  setTimeout(()=>{$('#splash').classList.add('out');setTimeout(()=>$('#splash').remove(),700);if(!LS.get('ui',null))openPicker(true)},2100);
+})();
+</script>
+</body>
+</html>
